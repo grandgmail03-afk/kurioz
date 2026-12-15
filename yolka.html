@@ -108,7 +108,7 @@ p{margin-bottom:12px}
    Фактические тексты — черновики, сверить с источниками. */
 const KEY='kurioz_g01_v2';
 /* Настройки запуска: цена в подписке и ссылка, куда вести желающих (Telegram-канал/бот) */
-window.PRICE=199; window.SUB_URL='';
+window.PRICE=199; window.SUB_URL='https://t.me/kurioz_ru';
 const fresh=()=>({step:0,guess:null,seen:{},finds:0,t0:null,errors:0,pair:{},rate:null});
 let S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'));
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
@@ -314,7 +314,7 @@ const screens=[
   <h2 style="margin-top:8px">А знаешь, почему на советских ёлках появлялись космонавты и кукуруза?</h2>
   <p class="muted">Следующая история выйдет в январские праздники.</p>
   <div class="card" style="margin-top:6px"><b>KURIOZ по подписке</b><br>Новая история каждую неделю, тематические уровни и вся Шкатулка находок. <b>${window.PRICE||199} ₽ в месяц.</b>
-  <div class="note">Подписка ещё не запущена, сейчас ничего не списывается. Первые записавшиеся получат месяц бесплатно.</div>
+  <div class="note">Подписка ещё не запущена, сейчас ничего не списывается. Первые подписчики Telegram-канала KURIOZ получат месяц бесплатно.</div>
   <button class="btn" id="sub" style="margin-top:10px" onclick="track('subscribe_intent',{price:window.PRICE||199});this.textContent='Вы в списке первых';this.disabled=true;if(window.SUB_URL)window.open(window.SUB_URL,'_blank')">Хочу подписку</button></div>
   <div class="foot"><button class="btn sec" id="nx" onclick="track('next_game_click');this.textContent='Готово, мы сообщим о выходе';this.disabled=true">Хочу следующую историю</button>
   <button class="btn sec" onclick="share(${min})">Поделиться с другом</button>

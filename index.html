@@ -84,7 +84,7 @@ h2{font-weight:normal;font-size:22px;line-height:1.25;margin-bottom:6px}
 <nav class="nav" id="nav"></nav>
 <script>
 /* KURIOZ · главная (прототип). Прогресс берётся из localStorage игр. */
-window.PRICE=199; window.SUB_URL='';
+window.PRICE=199; window.SUB_URL='https://t.me/kurioz_ru';
 const HK='kurioz_home';
 function track(name,data){try{const log=JSON.parse(localStorage.getItem(HK+'_log')||'[]');log.push({t:Date.now(),name,...data});localStorage.setItem(HK+'_log',JSON.stringify(log.slice(-300)));}catch(e){}
   console.log('[KURIOZ]',name,data||'');if(window.ym&&window.YM_ID)ym(window.YM_ID,'reachGoal',name,data);}
@@ -129,7 +129,7 @@ function gameCard(g){const st=g.id==='g01'?g1State():null;
   const inner=`${ART[g.art](120)}<div class="in"><b>${g.t}</b><div class="small" style="margin-bottom:8px">${g.fmt}</div>${tag}</div>`;
   return g.status==='open'?`<a class="g" href="${g.href}" onclick="track('open_game',{id:'${g.id}',from:H.tab})">${inner}</a>`:`<div class="g lock" onclick="toast('История выйдет ${g.when}')">${inner}</div>`;}
 function subCard(){return `<div class="card"><b>KURIOZ по подписке</b><br>Новая история каждую неделю, тематические уровни и вся Шкатулка находок. <b>${PRICE} ₽ в месяц.</b>
-  <div class="note">Подписка ещё не запущена, сейчас ничего не списывается. Первые записавшиеся получат месяц бесплатно.</div>
+  <div class="note">Подписка ещё не запущена, сейчас ничего не списывается. Первые подписчики Telegram-канала KURIOZ получат месяц бесплатно.</div>
   <button class="btn" style="margin-top:12px" ${H.sub?'disabled':''} onclick="H.sub=true;saveH();track('subscribe_intent',{price:PRICE,from:H.tab});if(SUB_URL)window.open(SUB_URL,'_blank');render()">${H.sub?'Вы в списке первых ✓':'Хочу подписку'}</button></div>`;}
 
 const VIEWS={
