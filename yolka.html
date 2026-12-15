@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241E29">
+<title>KURIOZ · Кто придумал новогоднюю ёлку?</title>
+<style>
+:root{--plum:#241E29;--plum2:#2f2735;--burg:#593445;--gold:#D8BB94;--parch:#EEE0CB;--sage:#798779;--ink:#2b2430;--red:#b0707a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--plum);color:var(--parch);font:17px/1.5 Georgia,"Times New Roman",serif;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;min-height:100%;display:flex;flex-direction:column;padding:14px 18px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;font:12px/1 system-ui,sans-serif;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;height:30px}
+.finds{background:none;border:1px solid #d8bb9455;color:var(--gold);border-radius:999px;padding:6px 11px;font:12px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;display:flex;gap:6px;align-items:center}
+.finds b{background:var(--gold);color:var(--plum);border-radius:999px;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px}
+.finds.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.15)}}
+.bar{display:flex;gap:4px;margin:8px 0 18px}
+.bar i{flex:1;height:3px;border-radius:2px;background:#ffffff1a;transition:background .4s}
+.bar i.on{background:var(--gold)}
+.era{font:12px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:8px}
+h1{font-weight:normal;font-size:31px;line-height:1.12;margin-bottom:12px}
+h2{font-weight:normal;font-size:22px;line-height:1.25;margin-bottom:10px}
+p{margin-bottom:12px}
+.muted{color:#eee0cba6;font-size:15px}
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid #d8bb9440;margin:2px 0 14px;background:#2c2431}
+.scene svg{display:block;width:100%;height:auto}
+.hs{cursor:pointer}
+.hs .ring{fill:none;stroke:var(--gold);stroke-width:2;opacity:0}
+.hinting .hs:not(.seen) .ring{animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.4)}}
+.hs .ring{transform-box:fill-box;transform-origin:center}
+.hs.seen .tick{opacity:1}
+.hs.seen .mark{opacity:0}
+.mark{transition:opacity .3s}
+.tick{opacity:0;transition:opacity .3s}
+.cap{position:absolute;left:8px;top:8px;font:11px system-ui,sans-serif;color:#eee0cbcc;letter-spacing:.04em;background:#241e29b3;padding:3px 8px;border-radius:999px}
+.counter{font:13px system-ui,sans-serif;color:var(--gold);margin-bottom:12px}
+.card{background:var(--parch);color:var(--ink);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:16px;box-shadow:0 6px 20px #0004}
+.card b{color:var(--burg)}
+.note{font:12px/1.4 system-ui,sans-serif;color:#7a6a5c;margin-top:8px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.opt{text-align:left;background:transparent;color:var(--parch);border:1px solid #d8bb9466;border-radius:12px;padding:13px 14px;font:16px/1.35 Georgia,serif;cursor:pointer;transition:all .2s}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:var(--gold);background:#d8bb9422}
+.opt.ok{border-color:var(--sage);background:#79877940}
+.opt.no{border-color:var(--red);background:#59344566;animation:shake .4s}
+.opt:disabled:not(.ok){opacity:.45}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pic{border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:none;cursor:pointer;transition:all .2s}
+.pic svg{display:block;width:100%;height:auto}
+.pic span{display:block;font:12px/1.25 system-ui,sans-serif;color:var(--parch);padding:6px 2px;background:#00000033}
+.pic.ok{border-color:var(--sage)} .pic.no{border-color:var(--red);animation:shake .4s} .pic:disabled:not(.ok){opacity:.4}
+.btn{background:var(--gold);color:var(--plum);border:0;border-radius:999px;padding:15px;font:600 16px system-ui,sans-serif;cursor:pointer;width:100%;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.35}
+.btn.sec{background:transparent;color:var(--gold);border:1px solid #d8bb9466}
+.foot{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.ghost{background:none;border:0;color:var(--gold);font:14px system-ui,sans-serif;cursor:pointer;padding:6px}
+.fb{border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.45}
+.fb.good{background:#79877933;border:1px solid #79877999}
+.fb.try{background:#d8bb9414;border-left:3px solid var(--gold)}
+.fb b{font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px;color:var(--gold)}
+.fb.good b{color:#b9c7b9}
+/* сопоставление */
+.eras{display:flex;gap:8px;margin-bottom:12px}
+.chip{flex:1;border:1px solid #d8bb9466;background:none;color:var(--gold);border-radius:999px;padding:10px 4px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.chip.act{background:var(--gold);color:var(--plum)}
+.chip.used{opacity:.45}
+.mcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--parch);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:12px;margin-bottom:10px;font:16px/1.3 Georgia,serif;cursor:pointer}
+.mcard svg{flex:0 0 44px}
+.mcard .tag{margin-left:auto;font:600 12px system-ui,sans-serif;color:var(--burg);background:#59344522;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.mcard.no{border-color:var(--red);animation:shake .4s}
+.mcard.ok{border-color:var(--sage)}
+/* шкатулка */
+.box{background:linear-gradient(160deg,#593445,#3a2431);border:1px solid var(--gold);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 10px 30px #0006;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.tl{display:grid;grid-template-columns:48px 1fr;gap:10px 12px;align-items:center;margin-top:10px}
+.tl b{color:var(--gold);font:600 14px system-ui,sans-serif;display:block}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.vs div{border-radius:12px;padding:12px;font-size:15px}
+.vs small{display:block;font:11px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;opacity:.75}
+.emo{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}
+.emo button{font-size:26px;background:#ffffff0d;border:1px solid #d8bb9433;border-radius:12px;width:62px;height:52px;cursor:pointer}
+.emo button.sel{background:var(--gold)}
+/* шторка и тост */
+.overlay{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:5;animation:fade .2s}
+.sheet{background:var(--parch);color:var(--ink);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;animation:up .3s cubic-bezier(.2,.9,.3,1)}
+.sheet:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#0002;margin:0 auto 12px}
+.sheet h3{font-weight:normal;font-size:21px;color:var(--burg);margin-bottom:8px}
+.sheet .kind{font:11px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:4px}
+.sheet .btn{margin-top:12px}
+@keyframes up{from{transform:translateY(100%)}} @keyframes fade{from{opacity:0}}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--gold);color:var(--plum);border-radius:999px;padding:9px 16px;font:600 14px system-ui,sans-serif;z-index:9;box-shadow:0 6px 20px #0006;animation:toast 2.4s forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-14px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.fade{animation:f .35s ease;display:flex;flex-direction:column;flex:1}
+@keyframes f{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+/* KURIOZ · Игра 01 · прототип v2 (сценарий 0.3)
+   Иллюстрации — рабочие векторные эскизы. Для релиза заменить архивными изображениями/финальными иллюстрациями.
+   Фактические тексты — черновики, сверить с источниками. */
+const KEY='kurioz_g01_v2';
+/* Настройки запуска: цена в подписке и ссылка, куда вести желающих (Telegram-канал/бот) */
+window.PRICE=199; window.SUB_URL='';
+const fresh=()=>({step:0,guess:null,seen:{},finds:0,t0:null,errors:0,pair:{},rate:null});
+let S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+function track(name,data){try{const log=JSON.parse(localStorage.getItem(KEY+'_log')||'[]');log.push({t:Date.now(),name,...data});localStorage.setItem(KEY+'_log',JSON.stringify(log.slice(-300)));}catch(e){}
+  console.log('[KURIOZ]',name,data||'');if(window.ym&&window.YM_ID)ym(window.YM_ID,'reachGoal',name,data);}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const app=$('#app');
+
+/* ---------- ИЛЛЮСТРАЦИИ (SVG) ---------- */
+const C={plum:'#241E29',burg:'#593445',gold:'#D8BB94',parch:'#EEE0CB',sage:'#798779',fir:'#3f5a48',fir2:'#557560',snow:'#f4ece0'};
+function fir(x,y,h,{dark=C.fir,light=C.fir2,deco=false,star=null,candles=false}={}){
+  const w=h*.62;let s=`<rect x="${x-h*.04}" y="${y-h*.08}" width="${h*.08}" height="${h*.1}" fill="#5b4033"/>`;
+  [[0,1],[.28,.8],[.52,.58]].forEach(([o,k],i)=>{const top=y-h*(.38+o*0.95),bw=w*k;s+=`<path d="M${x} ${top-h*.12} L${x+bw/2} ${y-h*.06-o*h*.95+h*.02} L${x-bw/2} ${y-h*.06-o*h*.95+h*.02}Z" fill="${i%2?light:dark}"/>`;});
+  if(deco){[[-.18,-.25,C.gold],[.14,-.33,'#b0707a'],[-.06,-.5,'#c9a85f'],[.1,-.62,C.gold],[-.12,-.72,'#b0707a'],[.2,-.15,'#c9a85f']].forEach(([dx,dy,c])=>s+=`<circle cx="${x+dx*h}" cy="${y+dy*h}" r="${h*.03}" fill="${c}"/>`);}
+  if(candles){[[-.2,-.22],[.18,-.3],[-.1,-.48],[.12,-.58],[0,-.75]].forEach(([dx,dy])=>s+=`<rect x="${x+dx*h-1.5}" y="${y+dy*h-7}" width="3" height="7" fill="#f6efe2"/><ellipse cx="${x+dx*h}" cy="${y+dy*h-10}" rx="2.2" ry="3.6" fill="#ffd27a"/>`);}
+  if(star==='gold')s+=`<path d="${starPath(x,y-h*1.02,h*.07)}" fill="${C.gold}"/>`;
+  if(star==='red')s+=`<path d="${starPath(x,y-h*1.02,h*.08)}" fill="#c0392b"/>`;
+  return s;}
+function starPath(cx,cy,r){let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1);}return p+'Z';}
+const snowDots=(n,w,h,seed=3)=>{let s='',r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;for(let i=0;i<n;i++)s+=`<circle cx="${(rnd()*w).toFixed(0)}" cy="${(rnd()*h).toFixed(0)}" r="${(rnd()*1.6+.6).toFixed(1)}" fill="#fff" opacity=".7"/>`;return s;};
+const hs=(id,cx,cy,r,inner)=>{const mx=cx+r*.7,my=cy-r*.7;return `<g class="hs" data-id="${id}" role="button" aria-label="${id}">${inner}<circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent"/><g class="mark"><circle cx="${mx}" cy="${my}" r="9" fill="${C.gold}" stroke="${C.plum}" stroke-width="1.5"/><path d="M${mx-4} ${my} h8 M${mx} ${my-4} v8" stroke="${C.plum}" stroke-width="2"/></g><g class="tick"><circle cx="${mx}" cy="${my}" r="9" fill="${C.sage}"/><path d="M${mx-3.5} ${my} l2.5 2.5 l4.5-5" stroke="#fff" stroke-width="1.8" fill="none"/></g></g>`;};
+
+const ART={
+cover:()=>`<svg viewBox="0 0 360 260"><defs><radialGradient id="gl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#593445"/><stop offset="1" stop-color="#241E29"/></radialGradient></defs>
+ <rect width="360" height="260" fill="url(#gl)"/>${snowDots(40,360,260,7)}
+ <g opacity=".35">${fir(60,250,120)}${fir(305,250,110)}</g>
+ ${fir(180,245,185,{deco:true,star:'gold',candles:true})}
+ <text x="180" y="22" text-anchor="middle" font-family="Georgia" font-size="11" letter-spacing="4" fill="${C.gold}">1699 · 1817 · 1935</text></svg>`,
+street:()=>{const logs=(x,y,w,n)=>{let s='';for(let i=0;i<n;i++)s+=`<rect x="${x}" y="${y+i*8}" width="${w}" height="7" rx="3.5" fill="${i%2?'#7a5643':'#6e4c3b'}"/>`;return s;};
+ let pal='';for(let x=128;x<356;x+=9){if(x>170&&x<262)continue;pal+=`<path d="M${x} 168 v-50 l4.5 -7 l4.5 7 v50z" fill="${(x/9)%2?'#7a5643':'#6b4a3a'}" stroke="#4c3329" stroke-width=".8"/>`;}
+ return `<svg viewBox="0 0 360 240"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2433"/><stop offset="1" stop-color="#3a4256"/></linearGradient></defs>
+ <rect width="360" height="240" fill="url(#sk)"/>${snowDots(45,360,120,11)}
+ <g opacity=".55"><rect x="276" y="62" width="44" height="50" fill="#4a4f63"/><rect x="290" y="44" width="16" height="22" fill="#4a4f63"/><path d="M286 46 q12 -26 24 0z" fill="${C.gold}"/><rect x="297" y="10" width="2" height="12" fill="${C.gold}"/><path d="M292 15 h12" stroke="${C.gold}" stroke-width="2"/></g>
+ ${logs(14,92,104,9)}<path d="M6 94 L66 50 L126 94Z" fill="#4c3329"/><path d="M6 94 L66 50 L126 94" fill="none" stroke="${C.snow}" stroke-width="5" stroke-linejoin="round"/>
+ <rect x="34" y="112" width="22" height="24" fill="#e8c27a"/><rect x="76" y="112" width="22" height="24" fill="#e8c27a"/><path d="M45 112 v24 M34 124 h22 M87 112 v24 M76 124 h22" stroke="#6b4a3a" stroke-width="2"/>
+ <path d="M30 110 h30 l-4 -6 h-22z M72 110 h30 l-4 -6 h-22z" fill="${C.parch}"/><path d="M60 64 h12 v10 h-12z" fill="${C.parch}" opacity=".8"/>
+ ${pal}
+ <path d="M0 166 Q90 158 180 166 T360 164 V240 H0Z" fill="${C.snow}"/><path d="M0 200 q60 -8 120 0 t120 2 t120 -4" stroke="#c9d3e0" stroke-width="3" fill="none" opacity=".7"/>
+ ${hs('gate',219,128,50,`<rect x="178" y="96" width="10" height="74" fill="#4c3329"/><rect x="250" y="96" width="10" height="74" fill="#4c3329"/><path d="M172 98 h94 l-14 -18 h-66z" fill="#4c3329"/><path d="M172 98 h94" stroke="${C.snow}" stroke-width="3"/>
+   <rect x="188" y="104" width="31" height="64" fill="#8a6149" stroke="#4c3329" stroke-width="1.5"/><rect x="219" y="104" width="31" height="64" fill="#8a6149" stroke="#4c3329" stroke-width="1.5"/><circle cx="214" cy="138" r="2" fill="${C.gold}"/><circle cx="224" cy="138" r="2" fill="${C.gold}"/>
+   <path d="M180 100 q39 22 78 0" stroke="${C.fir}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M182 101 q37 18 74 0" stroke="${C.fir2}" stroke-width="4" fill="none" stroke-dasharray="3 4"/>
+   ${fir(166,178,58)}${fir(272,178,58)}`)}
+ ${hs('people',318,186,30,`<ellipse cx="318" cy="214" rx="26" ry="4" fill="#0002"/>
+   <path d="M298 212 l4 -40 h14 l4 40z" fill="${C.burg}"/><path d="M309 172 v40" stroke="#3d2533" stroke-width="1.2"/><rect x="300" y="182" width="18" height="3" fill="${C.gold}"/><circle cx="309" cy="165" r="7" fill="#e9d6bf"/><path d="M301 162 q8 -12 16 0z" fill="#3a2a22"/><rect x="300" y="159" width="18" height="5" rx="2" fill="#5b4033"/><path d="M304 170 q5 6 10 0" fill="#8a6a50"/>
+   <path d="M322 212 l3 -34 h12 l3 34z" fill="#4a5a4f"/><circle cx="331" cy="172" r="6" fill="#e9d6bf"/><path d="M324 171 q7 -12 14 0 v4 h-14z" fill="#b0707a"/>`)}
+ ${hs('sledge',62,198,32,`<ellipse cx="62" cy="214" rx="38" ry="4" fill="#0002"/><rect x="34" y="188" width="56" height="12" rx="2" fill="#5b4033"/><g fill="#a0785a">${[38,48,58,68,78].map(x=>`<rect x="${x}" y="178" width="9" height="10" rx="2"/>`).join('')}</g>
+   <path d="M28 206 h64 q10 0 10 -10" stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40 200 v6 M80 200 v6" stroke="#3a2a22" stroke-width="2"/>`)}
+ </svg>`;},
+picRoom:()=>`<svg viewBox="0 0 120 110"><rect width="120" height="110" fill="#4b3440"/><rect y="86" width="120" height="24" fill="#6b4a3a"/><rect x="10" y="14" width="26" height="36" fill="#2b3340" stroke="${C.gold}" stroke-width="2"/>${fir(74,98,76,{deco:true,candles:true,star:'gold'})}</svg>`,
+picGate:()=>`<svg viewBox="0 0 120 110"><rect width="120" height="110" fill="#2b3340"/><rect y="80" width="120" height="30" fill="${C.snow}"/><rect x="32" y="40" width="6" height="45" fill="#5b4033"/><rect x="82" y="40" width="6" height="45" fill="#5b4033"/><rect x="38" y="44" width="44" height="40" fill="#7a5643"/>${fir(22,90,34)}${fir(98,90,34)}<path d="M32 40 q28 12 56 0" stroke="${C.fir2}" stroke-width="5" fill="none"/></svg>`,
+picSquare:()=>`<svg viewBox="0 0 120 110"><rect width="120" height="110" fill="#22283a"/><rect x="0" y="40" width="30" height="50" fill="#33384a"/><rect x="92" y="34" width="28" height="56" fill="#33384a"/><rect y="88" width="120" height="22" fill="#cfd3d8"/>${fir(60,96,84,{deco:true,star:'red'})}</svg>`,
+palace:()=>`<svg viewBox="0 0 360 240"><rect width="360" height="240" fill="#4a2f3b"/><path d="M0 0 h360 v20 h-360z" fill="#3a2430"/>
+ <rect x="0" y="180" width="360" height="60" fill="#6b4a3a"/><path d="M0 180 h360" stroke="${C.gold}" stroke-width="2" opacity=".6"/>
+ <rect x="22" y="36" width="64" height="110" fill="#22283a" stroke="${C.gold}" stroke-width="3"/><path d="M54 36 v110 M22 90 h64" stroke="${C.gold}" stroke-width="2"/>${snowDots(12,60,100,2).replace(/cx="(\d+)"/g,(m,a)=>`cx="${+a+24}"`).replace(/cy="(\d+)"/g,(m,a)=>`cy="${+a+40}"`)}
+ <path d="M14 30 q10 70 -2 130 h14 q-4-70 6-130z" fill="${C.burg}"/><path d="M94 30 q-10 70 2 130 h-14 q4-70 -6-130z" fill="${C.burg}"/>
+ ${hs('portrait',292,82,36,`<rect x="266" y="44" width="52" height="68" fill="#2b2430" stroke="${C.gold}" stroke-width="4"/><ellipse cx="292" cy="70" rx="10" ry="12" fill="#e9d6bf"/><path d="M276 108 q16-30 32 0z" fill="#8a9cc2"/><path d="M282 62 q10-12 20 0" stroke="${C.gold}" stroke-width="3" fill="none"/>`)}
+ ${hs('clock',300,150,20,`<rect x="286" y="130" width="28" height="48" rx="3" fill="#5b4033"/><circle cx="300" cy="146" r="9" fill="${C.parch}"/><path d="M300 146 v-6 M300 146 h4" stroke="#2b2430" stroke-width="1.5"/>`)}
+ ${hs('tree',170,130,64,`${fir(170,200,165,{deco:true,candles:true})}<rect x="140" y="194" width="16" height="12" fill="#b0707a"/><rect x="184" y="196" width="18" height="10" fill="${C.sage}"/><path d="M148 194 v12 M193 196 v10" stroke="${C.gold}"/>`)}
+ ${hs('invite',58,198,24,`<rect x="30" y="186" width="58" height="26" fill="#5b4033"/><rect x="40" y="180" width="34" height="22" fill="${C.parch}" transform="rotate(-8 57 191)"/><path d="M44 188 h22 M44 193 h18" stroke="${C.burg}" stroke-width="1.4" transform="rotate(-8 57 191)"/>`)}
+ </svg>`,
+paper:()=>{const lines=(x,y,w,n,gap=7)=>{let s='';for(let i=0;i<n;i++)s+=`<rect x="${x}" y="${y+i*gap}" width="${w-(i%4==3?w*.3:0)}" height="2.6" fill="#8a7f72" opacity=".55"/>`;return s;};
+ return `<svg viewBox="0 0 360 250"><rect width="360" height="250" fill="#3a3038"/><g transform="rotate(-1.5 180 125)"><rect x="18" y="10" width="324" height="236" fill="#e9dfcc"/>
+ <text x="180" y="44" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="30" letter-spacing="2" fill="#2b2430">ПРАВДА</text>
+ <path d="M30 52 h300 M30 56 h300" stroke="#2b2430" stroke-width="1"/><text x="34" y="66" font-family="Georgia" font-size="8" fill="#2b2430">28 декабря 1935 г.</text>
+ ${hs('weather',85,140,40,`${lines(34,76,100,12)}<text x="34" y="188" font-family="Georgia" font-size="8" fill="#2b2430">ВЕСТИ С ПОЛЕЙ</text>${lines(34,194,100,6)}`)}
+ ${hs('article',200,140,46,`<rect x="148" y="74" width="104" height="14" fill="#2b2430" opacity=".08"/><text x="200" y="84" text-anchor="middle" font-family="Georgia" font-weight="bold" font-size="9" fill="#2b2430">ДАВАЙТЕ ОРГАНИЗУЕМ…</text>${lines(150,94,100,18)}`)}
+ ${hs('photo',294,120,38,`<rect x="264" y="76" width="62" height="74" fill="#5d5650"/>${fir(295,144,56,{dark:'#3a3633',light:'#4a4541',star:'gold'})}<circle cx="276" cy="140" r="4" fill="#2f2b28"/><circle cx="314" cy="140" r="4" fill="#2f2b28"/><rect x="272" y="143" width="8" height="7" fill="#2f2b28"/><rect x="310" y="143" width="8" height="7" fill="#2f2b28"/>${lines(266,160,60,6)}`)}
+ </g></svg>`;},
+};
+const ICON={
+gate:`<svg viewBox="0 0 44 44" width="44"><rect width="44" height="44" rx="10" fill="#2b3340"/><rect x="12" y="16" width="3" height="20" fill="#7a5643"/><rect x="29" y="16" width="3" height="20" fill="#7a5643"/><rect x="15" y="18" width="14" height="18" fill="#7a5643"/><path d="M11 16 q11 7 22 0" stroke="${C.fir2}" stroke-width="3" fill="none"/>${fir(7,38,14)}${fir(37,38,14)}</svg>`,
+room:`<svg viewBox="0 0 44 44" width="44"><rect width="44" height="44" rx="10" fill="#2b2430" stroke="#D8BB94" stroke-opacity=".3"/>${fir(22,38,30,{deco:true,candles:false,star:'gold'})}</svg>`,
+kids:`<svg viewBox="0 0 44 44" width="44"><rect width="44" height="44" rx="10" fill="#22283a"/>${fir(22,38,30,{deco:true,star:'red'})}<circle cx="8" cy="31" r="2.5" fill="${C.parch}"/><rect x="6" y="33" width="4" height="5" fill="${C.parch}"/><circle cx="36" cy="31" r="2.5" fill="${C.parch}"/><rect x="34" y="33" width="4" height="5" fill="${C.parch}"/></svg>`
+};
+
+/* ---------- КОНТЕНТ ---------- */
+const GUESSES=['Петру I — он изменил празднование Нового года','Императорской семье — она распространила домашнюю ёлку','Советскому времени — тогда ёлка стала новогодней','Возможно, здесь нет одного автора'];
+const OBJ={
+ gate:{t:'Ворота',k:'Значимая деталь',x:'Хвойные ветви над воротами и деревца по сторонам. Это и есть «новогоднее убранство» по указу: украшение снаружи, у входа в дом.',key:1},
+ people:{t:'Прохожие',k:'Деталь сцены',x:'Горожане идут по своим делам. На вопрос о том, где ставить украшения, они не отвечают.'},
+ sledge:{t:'Сани',k:'Деталь сцены',x:'Обычные сани. Колорит зимы, но к указу отношения не имеют.'},
+ tree:{t:'Украшенное дерево',k:'Значимая деталь',x:'Ель стоит в комнате. На ней свечи, сладости, под ней подарки. Так встречали Рождество в немецких землях.',key:1},
+ invite:{t:'Приглашение',k:'Значимая деталь · игровая реконструкция',x:'«На рождественский вечер к великой княгине…» Детей и гостей зовут к ёлке с подарками.<div class="note">Реконструированный игровой материал, не исторический документ.</div>',key:1},
+ portrait:{t:'Портрет',k:'Значимая деталь',x:'Великая княгиня Александра Фёдоровна, урождённая прусская принцесса, жена будущего Николая I. С её двором связывают распространение домашней рождественской ёлки в России.<div class="note">Не называть 1817 год бесспорно первой ёлкой в России.</div>',key:1},
+ clock:{t:'Часы',k:'Деталь сцены',x:'Красивые напольные часы. Время праздника они показывают, но о том, откуда ёлка, ничего не говорят.'},
+ article:{t:'Заметка Павла Постышева',k:'Значимая деталь',x:'28 декабря 1935 года «Правда» публикует призыв устроить для детей новогодние ёлки: в школах, клубах, детских домах.<div class="note">Краткий редакционный пересказ, сверить с публикацией.</div>',key:1},
+ photo:{t:'Снимок',k:'Значимая деталь · иллюстрация',x:'Дети вокруг ёлки со звездой на макушке. Рождественские символы уходят, ёлка становится праздником Нового года.',key:1},
+ weather:{t:'Соседняя колонка',k:'Деталь сцены',x:'Новости с полей и заводов. Типичная газетная полоса, но наша история не здесь.'}
+};
+const PAIRS=[{era:'1699–1700',ch:'Хвойные украшения у ворот и домов',ic:'gate'},{era:'1817',ch:'Домашний рождественский обычай при дворе',ic:'room'},{era:'1935',ch:'Светский новогодний детский праздник',ic:'kids'}];
+const STEPS=8;
+
+/* ---------- КАРКАС ---------- */
+let hintTimer;
+function frame(inner,{era='',bar=true,finds=true}={}){
+  clearTimeout(hintTimer);
+  app.innerHTML=`<div class="top"><a href="./" onclick="track('exit_home',{step:S.step})" style="color:inherit;text-decoration:none" aria-label="На главную">← KURIOZ</a>${finds&&S.step>0?`<button class="finds" onclick="openFinds()" aria-label="Находки">Находки <b>${S.finds}</b></button>`:''}</div>
+  ${bar?`<div class="bar">${Array.from({length:STEPS-1},(_,i)=>`<i class="${i<S.step?'on':''}"></i>`).join('')}</div>`:''}
+  <div class="fade">${era?`<div class="era">${era}</div>`:''}${inner}</div>`;
+  window.scrollTo(0,0);
+}
+function go(n){S.step=n;save();track('screen',{n});render();}
+function sheet(o,onClose){const d=document.createElement('div');d.className='overlay';
+  d.innerHTML=`<div class="sheet" role="dialog"><div class="kind">${o.k||''}</div><h3>${o.t}</h3><div>${o.x}</div><button class="btn">Понятно</button></div>`;
+  const close=()=>{d.remove();onClose&&onClose();};d.onclick=e=>{if(e.target===d||e.target.classList.contains('btn'))close();};document.body.appendChild(d);}
+function toast(t){$$('.toast').forEach(x=>x.remove());const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2500);}
+function addFind(label){S.finds++;save();toast('＋ '+label);buzz(20);const f=$('.finds');if(f){f.querySelector('b').textContent=S.finds;f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump');}}
+function openFinds(){const list=[];if(S.step>2)list.push('<p><b>1699–1700.</b> Указ: хвойные украшения у ворот и домов.</p>');if(S.step>3)list.push('<p><b>1817.</b> Ёлка в доме: рождественский обычай при дворе.</p>');if(S.step>4)list.push('<p><b>1935.</b> Светский новогодний праздник для детей.</p>');
+  sheet({k:'Собрано в этой игре',t:'Твои находки',x:list.join('')||'<p>Пока пусто. Находки сохранятся здесь сами.</p>'});}
+function feedback(el,good,title,text){el.innerHTML=`<div class="fb ${good?'good':'try'}"><b>${title}</b>${text}</div>`;}
+/* сцена с активными зонами: нужно найти keysNeeded значимых деталей */
+function bindScene(scene,keysNeeded,onEnough){
+  const seen=S.seen[scene]||(S.seen[scene]=[]);
+  const upd=()=>{$$('.hs').forEach(g=>g.classList.toggle('seen',seen.includes(g.dataset.id)));const k=seen.filter(id=>OBJ[id].key).length;
+    $('#cnt').textContent=k>=keysNeeded?'Достаточно, чтобы ответить':`Значимых деталей найдено: ${k} из ${keysNeeded}`;if(k>=keysNeeded)onEnough();};
+  $$('.hs').forEach(g=>g.onclick=()=>{const id=g.dataset.id;const first=!seen.includes(id);if(first){seen.push(id);save();}track('open_object',{scene,id,key:!!OBJ[id].key});
+    $('.scene').classList.remove('hinting');sheet(OBJ[id],()=>{upd();if(first&&OBJ[id].key)addFind(OBJ[id].t);});});
+  hintTimer=setTimeout(()=>$('.scene')&&$('.scene').classList.add('hinting'),5000);upd();}
+function choice(sel,opts,correct,hints,okText,onOk){
+  const el=$(sel);el.innerHTML=`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div id="fb"></div>`;
+  let tries=0;
+  $$(sel+' .opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===correct;track('answer',{step:S.step,i,ok,tries});
+    if(ok){b.classList.add('ok');buzz([15,40,15]);$$(sel+' .opt').forEach(x=>x.disabled=true);feedback($('#fb'),true,'Верно',okText);onOk();}
+    else{S.errors++;tries++;b.classList.add('no');b.disabled=true;buzz(60);feedback($('#fb'),false,'Попробуй ещё раз',hints[Math.min(tries-1,hints.length-1)]);}});}
+const nextBtn=(n,label='Дальше')=>`<div class="foot"><button class="btn" id="next" hidden onclick="go(${n})">${label}</button></div>`;
+const showNext=()=>{const b=$('#next');b.hidden=false;setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'end'}),150);};
+
+/* ---------- ЭКРАНЫ ---------- */
+const screens=[
+()=>{frame(`<div class="scene">${ART.cover()}</div>
+  <h1>Кто придумал новогоднюю ёлку?</h1><p>Кажется, она была с нами всегда. Но у привычной новогодней ёлки гораздо более интересная биография, чем можно представить.</p>
+  <p class="muted">Около 5 минут · без регистрации · можно прервать и вернуться</p>
+  <div class="foot"><button class="btn" onclick="S.t0=S.t0||Date.now();track('start');go(1)">Начать</button></div>`,{bar:false,finds:false});},
+
+()=>{frame(`<h2>Кому мы обязаны появлением привычной новогодней ёлки?</h2><p class="muted">Это не тест. Выбери версию, которая кажется тебе верной. В конце мы проверим её вместе.</p>
+  <div class="opts">${GUESSES.map((g,i)=>`<button class="opt ${S.guess===i?'sel':''}" data-i="${i}">${g}</button>`).join('')}</div>
+  <div id="conf"></div>
+  <div class="foot"><button class="btn" id="go2" ${S.guess===null?'disabled':''} onclick="go(2)">Начать путешествие во времени</button></div>`,{era:'Твоя версия'});
+  const conf=()=>{if(S.guess!==null)$('#conf').innerHTML=`<div class="fb try"><b>Версия записана</b>«${GUESSES[S.guess].split(' —')[0]}». Чтобы её проверить, пройдём через три эпохи: 1699, 1817 и 1935. Можно передумать до старта.</div>`;};
+  $$('.opt').forEach(b=>b.onclick=()=>{S.guess=+b.dataset.i;save();track('guess',{i:S.guess});$$('.opt').forEach(x=>x.classList.toggle('sel',x===b));$('#go2').disabled=false;conf();});conf();},
+
+()=>{frame(`<div class="scene">${ART.street()}<span class="cap">Эскиз сцены · Москва, зима 1699–1700</span></div>
+  <div class="card"><b>Из указа Петра I, декабрь 1699 года</b><br>Пересказ: в честь нового года по большим улицам, у знатных домов и у ворот поставить украшения из сосновых, еловых и можжевеловых ветвей и деревьев.<div class="note">Адаптированный пересказ, не дословная цитата.</div></div>
+  <h2>Какая картинка соответствует указу?</h2>
+  <div class="pics">${[['picRoom','Ёлка в комнате'],['picGate','Хвоя у ворот'],['picSquare','Ель на площади']].map(([a,l],i)=>`<button class="pic" data-i="${i}">${ART[a]()}<span>${l}</span></button>`).join('')}</div>
+  <div id="fb"></div>${nextBtn(3)}`,{era:'1699–1700 · Указ'});
+  let tries=0;$$('.pic').forEach(b=>b.onclick=()=>{const ok=b.dataset.i==='1';track('answer',{step:2,i:+b.dataset.i,ok});
+    if(ok){b.classList.add('ok');buzz([15,40,15]);$$('.pic').forEach(x=>x.disabled=true);feedback($('#fb'),true,'Верно','Указ говорил об украшении снаружи: у ворот и домов. Домашней наряженной ёлки он не вводил.');addFind('Указ 1699 года');showNext();}
+    else{S.errors++;tries++;b.classList.add('no');b.disabled=true;buzz(60);feedback($('#fb'),false,'Попробуй ещё раз',tries>1?'Ключевые слова в указе: «по большим улицам» и «у ворот».':'Посмотри, где именно указ предлагает разместить украшения. Можно нажать на метки на картинке выше.');}});
+  $$('.hs').forEach(g=>g.onclick=()=>{track('open_object',{scene:'street',id:g.dataset.id});sheet(OBJ[g.dataset.id]);});},
+
+()=>{frame(`<div class="scene">${ART.palace()}<span class="cap">Эскиз сцены · дворец, Рождество 1817</span></div>
+  <div class="counter" id="cnt"></div><div id="q"></div>${nextBtn(4)}`,{era:'1817 · Дворец'});
+  let shown=false;bindScene('palace',2,()=>{if(shown)return;shown=true;
+    $('#q').innerHTML=`<h2>Чем этот обычай отличается от петровского?</h2><div id="ch"></div>`;
+    choice('#ch',['Ёлку обязали ставить у всех ворот города','Ёлка оказалась в доме и стала частью Рождества при дворе','Ёлка стала светским праздником для всех детей'],1,
+      ['Посмотри, где стоит дерево и к какому празднику приурочено приглашение.','Ворота были в 1699 году, а светский праздник ещё впереди. Что изменилось здесь?'],
+      'Хвоя переехала с улицы в дом, а праздник из новогоднего стал рождественским и семейным.',showNext);});},
+
+()=>{frame(`<div class="scene">${ART.paper()}<span class="cap">Эскиз полосы · декабрь 1935</span></div>
+  <div class="card" style="font-size:15px"><b>Контекст.</b> В 1920-е годы ёлку как рождественский обычай вытесняли из публичной жизни.<div class="note">Сверить формулировку.</div></div>
+  <div class="counter" id="cnt"></div><div id="q"></div>${nextBtn(5)}`,{era:'1935 · Газета'});
+  let shown=false;bindScene('paper',1,()=>{if(shown)return;shown=true;
+    $('#q').innerHTML=`<h2>Что произошло с ёлкой в 1935 году?</h2><div id="ch"></div>`;
+    choice('#ch',['Ёлка появилась впервые','Ёлка исчезла навсегда','Ёлка получила новое, светское новогоднее значение'],2,
+      ['Ёлка существовала и раньше: мы видели её в 1817 году. Что изменилось в её смысле?','Посмотри на снимок: какая звезда на макушке и какой праздник в газете?'],
+      'Это переосмысление существующего обычая, а не изобретение с нуля.',showNext);});},
+
+()=>{frame(`<h2>Собери биографию ёлки</h2><p class="muted">Выбери эпоху, затем нажми на изменение, которое ей соответствует.</p>
+  <div class="eras">${PAIRS.map((p,i)=>`<button class="chip" data-e="${i}">${p.era}</button>`).join('')}</div>
+  <div id="cards">${[2,0,1].map(k=>`<button class="mcard" data-c="${k}">${ICON[PAIRS[k].ic]}<span>${PAIRS[k].ch}</span><span class="tag" id="tag${k}"></span></button>`).join('')}</div>
+  <div id="fb"></div><div class="foot"><button class="btn" id="chk" disabled>Проверить</button></div>`,{era:'Итог'});
+  let act=null;const pair={};
+  const upd=()=>{$$('.chip').forEach(c=>{const e=+c.dataset.e;c.classList.toggle('act',act===e);c.classList.toggle('used',Object.values(pair).includes(e)&&act!==e);});
+    PAIRS.forEach((_,k)=>{$('#tag'+k).textContent=pair[k]!=null?PAIRS[pair[k]].era:'';});$('#chk').disabled=Object.keys(pair).length<3;};
+  $$('.chip').forEach(c=>c.onclick=()=>{act=+c.dataset.e;upd();});
+  $$('.mcard').forEach(m=>m.onclick=()=>{const k=+m.dataset.c;m.classList.remove('no');
+    if(act==null){feedback($('#fb'),false,'Подсказка','Сначала выбери эпоху сверху.');return;}
+    Object.keys(pair).forEach(x=>{if(pair[x]===act)delete pair[x];});pair[k]=act;buzz(10);
+    const free=[0,1,2].find(e=>!Object.values(pair).includes(e));act=free??null;$('#fb').innerHTML='';upd();});
+  $('#chk').onclick=()=>{const bad=PAIRS.map((_,k)=>k).filter(k=>pair[k]!==k);track('final_check',{ok:!bad.length,bad});
+    if(!bad.length){$$('.mcard').forEach(m=>m.classList.add('ok'));buzz([15,40,15,40,30]);setTimeout(()=>go(6),700);}
+    else{S.errors++;buzz(60);bad.forEach(k=>{const m=$(`.mcard[data-c="${k}"]`);m.classList.add('no');});bad.forEach(k=>delete pair[k]);act=bad.length?[0,1,2].find(e=>!Object.values(pair).includes(e)):null;upd();
+      feedback($('#fb'),false,'Почти',`Совпало ${3-bad.length} из 3. Вспомни, где стояла ёлка в каждую эпоху: у ворот, в доме при дворе или на детском празднике.`);}};
+  upd();},
+
+()=>{if(!S.done){S.done=Date.now();save();track('complete',{sec:Math.round((S.done-(S.t0||S.done))/1000),errors:S.errors});}
+  const right=S.guess===3;
+  frame(`<h1>Вот в чём курьёз!</h1><p>У ёлки не было одного автора. В разные эпохи менялись её место, значение и связь с праздником.</p>
+  <div class="vs"><div style="background:#ffffff0d;border:1px solid #d8bb9433"><small>Твоя версия</small>${S.guess!=null?GUESSES[S.guess].split(' —')[0]:'—'}</div>
+  <div style="background:var(--parch);color:var(--ink)"><small>Ответ</small>Три эпохи, ни одного автора</div></div>
+  <p class="muted">${right?'Ты с самого начала заподозрил(а), что одного автора нет. Отличная интуиция!':'Твоя версия не ошибочна: эта эпоха действительно добавила свою часть. Но ни одна не придумала ёлку целиком.'}</p>
+  <p><i>Иногда традицию не придумывают. Её создают заново, поколение за поколением.</i></p>
+  <div class="foot"><button class="btn" onclick="go(7)">Открыть Шкатулку</button></div>`,{era:'Разгадка'});},
+
+()=>{const min=Math.max(1,Math.round(((S.done||Date.now())-(S.t0||Date.now()))/60000));
+  frame(`<div class="box"><div class="era" style="color:var(--gold)">В Шкатулку добавлено</div><h2 style="margin:0">Три жизни одной ёлки</h2>
+  <div class="tl">${PAIRS.map(p=>`${ICON[p.ic]}<div><b>${p.era}</b>${p.ch}</div>`).join('')}</div></div>
+  <p class="muted" style="text-align:center">Как тебе игра?</p>
+  <div class="emo">${['😐','🙂','🤩'].map((e,i)=>`<button class="${S.rate===i?'sel':''}" onclick="S.rate=${i};save();track('rate',{v:${i}});render()" aria-label="оценка ${i+1}">${e}</button>`).join('')}</div>
+  <p class="muted" style="text-align:center;font-size:13px">${S.rate!=null?'Спасибо!':'&nbsp;'}</p>
+  <h2 style="margin-top:8px">А знаешь, почему на советских ёлках появлялись космонавты и кукуруза?</h2>
+  <p class="muted">Следующая история выйдет в январские праздники.</p>
+  <div class="card" style="margin-top:6px"><b>KURIOZ по подписке</b><br>Новая история каждую неделю, тематические уровни и вся Шкатулка находок. <b>${window.PRICE||199} ₽ в месяц.</b>
+  <div class="note">Подписка ещё не запущена, сейчас ничего не списывается. Первые записавшиеся получат месяц бесплатно.</div>
+  <button class="btn" id="sub" style="margin-top:10px" onclick="track('subscribe_intent',{price:window.PRICE||199});this.textContent='Вы в списке первых';this.disabled=true;if(window.SUB_URL)window.open(window.SUB_URL,'_blank')">Хочу подписку</button></div>
+  <div class="foot"><button class="btn sec" id="nx" onclick="track('next_game_click');this.textContent='Готово, мы сообщим о выходе';this.disabled=true">Хочу следующую историю</button>
+  <button class="btn sec" onclick="share(${min})">Поделиться с другом</button>
+  <a class="btn sec" href="./" style="text-align:center;text-decoration:none">На главную</a>
+  <button class="ghost" onclick="localStorage.removeItem(KEY);S=fresh();track('restart');render()">Пройти заново</button></div>`,{era:'Шкатулка',finds:false});}
+];
+async function share(min){const text=`Кто придумал новогоднюю ёлку? Оказалось, всё не так просто. Проверь себя за ${min} мин в KURIOZ:`;
+  track('share_click');try{if(navigator.share){await navigator.share({title:'KURIOZ',text,url:location.href});return;}await navigator.clipboard.writeText(text+' '+location.href);toast('Ссылка скопирована');}catch(e){}}
+function render(){screens[Math.min(S.step,screens.length-1)]();}
+track('open',{resume:S.step});render();
+</script>
+</body>
+</html>
