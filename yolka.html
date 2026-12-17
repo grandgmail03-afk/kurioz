@@ -95,6 +95,13 @@ p{margin-bottom:12px}
 @keyframes up{from{transform:translateY(100%)}} @keyframes fade{from{opacity:0}}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--gold);color:var(--plum);border-radius:999px;padding:9px 16px;font:600 14px system-ui,sans-serif;z-index:9;box-shadow:0 6px 20px #0006;animation:toast 2.4s forwards}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-14px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.sr{display:flex;gap:10px;align-items:flex-end;margin:2px 0 14px}
+.sr img{flex:0 0 auto;width:60px;height:auto;filter:drop-shadow(0 4px 8px #0007)}
+.sr .bub{position:relative;background:var(--parch);color:var(--ink);border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:15px;line-height:1.4;box-shadow:0 4px 14px #0004;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.sr .bub b{display:block;font:600 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--burg);margin-bottom:2px}
+.cover-s{position:absolute;right:4px;bottom:0;height:92%;filter:drop-shadow(0 6px 14px #000a);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.hero-s{display:flex;justify-content:center;margin:-4px 0 6px}.hero-s img{height:200px;filter:drop-shadow(0 8px 18px #000a);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.fb.withs{display:flex;gap:10px;align-items:flex-end}.fb.withs img{flex:0 0 auto;width:50px;height:auto;margin:-6px 0 -4px -4px}
 .fade{animation:f .35s ease;display:flex;flex-direction:column;flex:1}
 @keyframes f{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -131,6 +138,9 @@ function track(name,data){try{const log=JSON.parse(localStorage.getItem(KEY+'_lo
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const app=$('#app');
+const SR=p=>'img/soroka/'+p+'.webp';
+['hello','think','hint','find','support','wow','box'].forEach(p=>{const i=new Image();i.src=SR(p);});
+function say(p,t,name=true){return `<div class="sr"><img src="${SR(p)}" alt="Мадам Сорока"><div class="bub">${name?'<b>Мадам Сорока</b>':''}${t}</div></div>`;}
 
 /* ---------- ИЛЛЮСТРАЦИИ (SVG) ---------- */
 const C={plum:'#241E29',burg:'#593445',gold:'#D8BB94',parch:'#EEE0CB',sage:'#798779',fir:'#3f5a48',fir2:'#557560',snow:'#f4ece0'};
@@ -233,7 +243,7 @@ function toast(t){$$('.toast').forEach(x=>x.remove());const e=document.createEle
 function addFind(label){S.finds++;save();toast('＋ '+label);buzz(20);const f=$('.finds');if(f){f.querySelector('b').textContent=S.finds;f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump');}}
 function openFinds(){const list=[];if(S.step>2)list.push('<p><b>1699–1700.</b> Указ: хвойные украшения у ворот и домов.</p>');if(S.step>3)list.push('<p><b>1817.</b> Ёлка в доме: рождественский обычай при дворе.</p>');if(S.step>4)list.push('<p><b>1935.</b> Светский новогодний праздник для детей.</p>');
   sheet({k:'Собрано в этой игре',t:'Твои находки',x:list.join('')||'<p>Пока пусто. Находки сохранятся здесь сами.</p>'});}
-function feedback(el,good,title,text){el.innerHTML=`<div class="fb ${good?'good':'try'}"><b>${title}</b>${text}</div>`;}
+function feedback(el,good,title,text){el.innerHTML=`<div class="fb ${good?'good':'try'} withs"><img src="${SR(good?'find':'support')}" alt=""><div><b>${title}</b>${text}</div></div>`;}
 /* сцена с активными зонами: нужно найти keysNeeded значимых деталей */
 function bindScene(scene,keysNeeded,onEnough){
   const seen=S.seen[scene]||(S.seen[scene]=[]);
@@ -253,19 +263,20 @@ const showNext=()=>{const b=$('#next');b.hidden=false;setTimeout(()=>b.scrollInt
 
 /* ---------- ЭКРАНЫ ---------- */
 const screens=[
-()=>{frame(`<div class="scene">${ART.cover()}</div>
+()=>{frame(`<div class="scene">${ART.cover()}<img class="cover-s" src="${SR('hello')}" alt="Мадам Сорока"></div>
   <h1>Кто придумал новогоднюю ёлку?</h1><p>Кажется, она была с нами всегда. Но у привычной новогодней ёлки гораздо более интересная биография, чем можно представить.</p>
+  ${say('avatar','Здравствуй! Я собираю курьёзы. Пройдём по трём эпохам и выясним, откуда взялась ёлка?')}
   <p class="muted">Около 5 минут · без регистрации · можно прервать и вернуться</p>
   <div class="foot"><button class="btn" onclick="S.t0=S.t0||Date.now();track('start');go(1)">Начать</button></div>`,{bar:false,finds:false});},
 
-()=>{frame(`<h2>Кому мы обязаны появлением привычной новогодней ёлки?</h2><p class="muted">Это не тест. Выбери версию, которая кажется тебе верной. В конце мы проверим её вместе.</p>
+()=>{frame(`<h2>Кому мы обязаны появлением привычной новогодней ёлки?</h2>${say('think','Как думаешь? Это не тест: выбери версию, а в конце мы проверим её вместе.')}
   <div class="opts">${GUESSES.map((g,i)=>`<button class="opt ${S.guess===i?'sel':''}" data-i="${i}">${g}</button>`).join('')}</div>
   <div id="conf"></div>
   <div class="foot"><button class="btn" id="go2" ${S.guess===null?'disabled':''} onclick="go(2)">Начать путешествие во времени</button></div>`,{era:'Твоя версия'});
-  const conf=()=>{if(S.guess!==null)$('#conf').innerHTML=`<div class="fb try"><b>Версия записана</b>«${GUESSES[S.guess].split(' —')[0]}». Чтобы её проверить, пройдём через три эпохи: 1699, 1817 и 1935. Можно передумать до старта.</div>`;};
+  const conf=()=>{if(S.guess!==null)$('#conf').innerHTML=say('find',`Записала: «${GUESSES[S.guess].split(' —')[0]}». Проверим её в трёх эпохах: 1699, 1817 и 1935.`,false);};
   $$('.opt').forEach(b=>b.onclick=()=>{S.guess=+b.dataset.i;save();track('guess',{i:S.guess});$$('.opt').forEach(x=>x.classList.toggle('sel',x===b));$('#go2').disabled=false;conf();});conf();},
 
-()=>{frame(`<div class="scene">${ART.street()}<span class="cap">Эскиз сцены · Москва, зима 1699–1700</span></div>
+()=>{frame(`${say('hint','Нажимай на золотые «+», чтобы рассмотреть детали. Потом выбери картинку, которая подходит к указу.',false)}<div class="scene">${ART.street()}<span class="cap">Эскиз сцены · Москва, зима 1699–1700</span></div>
   <div class="card"><b>Из указа Петра I, декабрь 1699 года</b><br>Пересказ: в честь нового года по большим улицам, у знатных домов и у ворот поставить украшения из сосновых, еловых и можжевеловых ветвей и деревьев.<div class="note">Адаптированный пересказ, не дословная цитата.</div></div>
   <h2>Какая картинка соответствует указу?</h2>
   <div class="pics">${[['picRoom','Ёлка в комнате'],['picGate','Хвоя у ворот'],['picSquare','Ель на площади']].map(([a,l],i)=>`<button class="pic" data-i="${i}">${ART[a]()}<span>${l}</span></button>`).join('')}</div>
@@ -275,7 +286,7 @@ const screens=[
     else{S.errors++;tries++;b.classList.add('no');b.disabled=true;buzz(60);feedback($('#fb'),false,'Попробуй ещё раз',tries>1?'Ключевые слова в указе: «по большим улицам» и «у ворот».':'Посмотри, где именно указ предлагает разместить украшения. Можно нажать на метки на картинке выше.');}});
   $$('.hs').forEach(g=>g.onclick=()=>{track('open_object',{scene:'street',id:g.dataset.id});sheet(OBJ[g.dataset.id]);});},
 
-()=>{frame(`<div class="scene">${ART.palace()}<span class="cap">Эскиз сцены · дворец, Рождество 1817</span></div>
+()=>{frame(`${say('hint','Во дворце спрятаны важные детали. Найди хотя бы две, нажимая на «+».',false)}<div class="scene">${ART.palace()}<span class="cap">Эскиз сцены · дворец, Рождество 1817</span></div>
   <div class="counter" id="cnt"></div><div id="q"></div>${nextBtn(4)}`,{era:'1817 · Дворец'});
   let shown=false;bindScene('palace',2,()=>{if(shown)return;shown=true;
     $('#q').innerHTML=`<h2>Чем этот обычай отличается от петровского?</h2><div id="ch"></div>`;
@@ -283,7 +294,7 @@ const screens=[
       ['Посмотри, где стоит дерево и к какому празднику приурочено приглашение.','Ворота были в 1699 году, а светский праздник ещё впереди. Что изменилось здесь?'],
       'Хвоя переехала с улицы в дом, а праздник из новогоднего стал рождественским и семейным.',showNext);});},
 
-()=>{frame(`<div class="scene">${ART.paper()}<span class="cap">Эскиз полосы · декабрь 1935</span></div>
+()=>{frame(`${say('hint','Свежая газета! Найди на полосе заметку, которая всё изменила.',false)}<div class="scene">${ART.paper()}<span class="cap">Эскиз полосы · декабрь 1935</span></div>
   <div class="card" style="font-size:15px"><b>Контекст.</b> В 1920-е годы ёлку как рождественский обычай вытесняли из публичной жизни.<div class="note">Сверить формулировку.</div></div>
   <div class="counter" id="cnt"></div><div id="q"></div>${nextBtn(5)}`,{era:'1935 · Газета'});
   let shown=false;bindScene('paper',1,()=>{if(shown)return;shown=true;
@@ -292,7 +303,7 @@ const screens=[
       ['Ёлка существовала и раньше: мы видели её в 1817 году. Что изменилось в её смысле?','Посмотри на снимок: какая звезда на макушке и какой праздник в газете?'],
       'Это переосмысление существующего обычая, а не изобретение с нуля.',showNext);});},
 
-()=>{frame(`<h2>Собери биографию ёлки</h2><p class="muted">Выбери эпоху, затем нажми на изменение, которое ей соответствует.</p>
+()=>{frame(`<h2>Собери биографию ёлки</h2>${say('think','Сначала выбери эпоху сверху, потом нажми на то, что в ней изменилось.',false)}
   <div class="eras">${PAIRS.map((p,i)=>`<button class="chip" data-e="${i}">${p.era}</button>`).join('')}</div>
   <div id="cards">${[2,0,1].map(k=>`<button class="mcard" data-c="${k}">${ICON[PAIRS[k].ic]}<span>${PAIRS[k].ch}</span><span class="tag" id="tag${k}"></span></button>`).join('')}</div>
   <div id="fb"></div><div class="foot"><button class="btn" id="chk" disabled>Проверить</button></div>`,{era:'Итог'});
@@ -312,7 +323,7 @@ const screens=[
 
 ()=>{if(!S.done){S.done=Date.now();save();track('complete',{sec:Math.round((S.done-(S.t0||S.done))/1000),errors:S.errors});}
   const right=S.guess===3;
-  frame(`<h1>Вот в чём курьёз!</h1><p>У ёлки не было одного автора. В разные эпохи менялись её место, значение и связь с праздником.</p>
+  frame(`<div class="hero-s"><img src="${SR('wow')}" alt="Мадам Сорока"></div><h1>Вот в чём курьёз!</h1><p>У ёлки не было одного автора. В разные эпохи менялись её место, значение и связь с праздником.</p>
   <div class="vs"><div style="background:#ffffff0d;border:1px solid #d8bb9433"><small>Твоя версия</small>${S.guess!=null?GUESSES[S.guess].split(' —')[0]:'—'}</div>
   <div style="background:var(--parch);color:var(--ink)"><small>Ответ</small>Три эпохи, ни одного автора</div></div>
   <p class="muted">${right?'Ты с самого начала заподозрил(а), что одного автора нет. Отличная интуиция!':'Твоя версия не ошибочна: эта эпоха действительно добавила свою часть. Но ни одна не придумала ёлку целиком.'}</p>
@@ -322,16 +333,16 @@ const screens=[
 ()=>{const min=Math.max(1,Math.round(((S.done||Date.now())-(S.t0||Date.now()))/60000));
   frame(`<div class="box"><div class="era" style="color:var(--gold)">В Шкатулку добавлено</div><h2 style="margin:0">Три жизни одной ёлки</h2>
   <div class="tl">${PAIRS.map(p=>`${ICON[p.ic]}<div><b>${p.era}</b>${p.ch}</div>`).join('')}</div></div>
+  ${say('box','Эту находку я положила в нашу Шкатулку. Она останется с тобой, можно вернуться в любой момент.',false)}
   <p class="muted" style="text-align:center">Как тебе игра?</p>
   <div class="emo">${['😐','🙂','🤩'].map((e,i)=>`<button class="${S.rate===i?'sel':''}" onclick="S.rate=${i};save();track('rate',{v:${i}});render()" aria-label="оценка ${i+1}">${e}</button>`).join('')}</div>
   <p class="muted" style="text-align:center;font-size:13px">${S.rate!=null?'Спасибо!':'&nbsp;'}</p>
   <h2 style="margin-top:8px">А знаешь, почему на советских ёлках появлялись космонавты и кукуруза?</h2>
-  <p class="muted">Следующая история выйдет в январские праздники.</p>
+  <a class="btn" href="space.html" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px" onclick="track('next_game_click')">Следующая история · 5 мин</a>
   <div class="card" style="margin-top:6px"><b>KURIOZ по подписке</b><br>Новая история каждую неделю, тематические уровни и вся Шкатулка находок. <b>${window.PRICE||199} ₽ в месяц.</b>
   <div class="note">Подписка ещё не запущена, сейчас ничего не списывается. Первые подписчики Telegram-канала KURIOZ получат месяц бесплатно.</div>
   <button class="btn" id="sub" style="margin-top:10px" onclick="track('subscribe_intent',{price:window.PRICE||199});this.textContent='Вы в списке первых';this.disabled=true;if(window.SUB_URL)window.open(window.SUB_URL,'_blank')">Хочу подписку</button></div>
-  <div class="foot"><button class="btn sec" id="nx" onclick="track('next_game_click');this.textContent='Готово, мы сообщим о выходе';this.disabled=true">Хочу следующую историю</button>
-  <button class="btn sec" onclick="share(${min})">Поделиться с другом</button>
+  <div class="foot"><button class="btn sec" onclick="share(${min})">Поделиться с другом</button>
   <a class="btn sec" href="./" style="text-align:center;text-decoration:none">На главную</a>
   <button class="ghost" onclick="localStorage.removeItem(KEY);S=fresh();track('restart');render()">Пройти заново</button></div>`,{era:'Шкатулка',finds:false});}
 ];

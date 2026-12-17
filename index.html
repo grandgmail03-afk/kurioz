@@ -73,6 +73,11 @@ h2{font-weight:normal;font-size:22px;line-height:1.25;margin-bottom:6px}
 .nav button.on{color:var(--gold)}
 .nav .dot{position:absolute;top:2px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .view{animation:f .3s ease}
+.sr{display:flex;gap:10px;align-items:flex-end;margin:6px 0 4px}
+.sr img{flex:0 0 auto;width:96px;height:auto;filter:drop-shadow(0 6px 12px #0008)}
+.sr .bub{background:var(--parch);color:var(--ink);border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:15px;line-height:1.4;box-shadow:0 4px 14px #0004;margin-bottom:18px}
+.sr .bub b{display:block;font:600 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--burg);margin-bottom:2px}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:0 0 72px}
 @keyframes f{from{opacity:0;transform:translateY(6px)}}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--gold);color:var(--plum);border-radius:999px;padding:9px 16px;font:600 14px system-ui,sans-serif;z-index:9;box-shadow:0 6px 20px #0006;animation:toast 2.4s forwards}
 @keyframes toast{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
@@ -106,7 +111,11 @@ const $=s=>document.querySelector(s);
 const pl=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c;};
 const H=Object.assign({tab:'home',sub:false},JSON.parse(localStorage.getItem(HK)||'{}'));
 const saveH=()=>localStorage.setItem(HK,JSON.stringify(H));
-const G1=()=>{try{return JSON.parse(localStorage.getItem('kurioz_g01_v2')||'{}')}catch(e){return {}}};
+const KEYS={g01:'kurioz_g01_v2',g02:'kurioz_g02'};
+const GS=id=>{try{return JSON.parse(localStorage.getItem(KEYS[id])||'{}')}catch(e){return {}}};
+const G1=()=>GS('g01');
+const SR=p=>'img/soroka/'+p+'.webp';
+function say(p,t){return `<div class="sr"><img src="${SR(p)}" alt="Мадам Сорока"><div class="bub"><b>Мадам Сорока</b>${t}</div></div>`;}
 const C={fir:'#3f5a48',fir2:'#557560',gold:'#D8BB94',parch:'#EEE0CB',plum:'#241E29'};
 function star(cx,cy,r,f){let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1);}return `<path d="${p}Z" fill="${f}"/>`;}
 function fir(x,y,h,deco,st){const w=h*.62;let s=`<rect x="${x-h*.04}" y="${y-h*.08}" width="${h*.08}" height="${h*.1}" fill="#5b4033"/>`;
@@ -126,19 +135,19 @@ const ICON={gate:`<svg viewBox="0 0 44 44" width="44"><rect width="44" height="4
 /* Каталог. status: open | soon */
 const SERIES={t:'Праздник, который мы придумали',d:'Три истории о том, как складывались новогодние традиции.',games:[
  {id:'g01',t:'Кто придумал новогоднюю ёлку?',fmt:'Культурное расследование',min:5,status:'open',href:'yolka.html',art:'yolka'},
- {id:'g02',t:'Почему на ёлке висел космонавт?',fmt:'Неочевидные связи',min:6,status:'soon',when:'в январские праздники',art:'cosmo'},
+ {id:'g02',t:'Почему на ёлке висел космонавт?',fmt:'Неочевидные связи',min:6,status:'open',href:'space.html',art:'cosmo'},
  {id:'g03',t:'Кто придумал Новый год таким, каким мы его знаем?',fmt:'Итоговая история',min:7,status:'soon',when:'скоро',art:'frost'}]};
 const FORMATS=[['Культурное расследование','Изучай предметы и источники, сопоставляй факты, делай вывод.'],['Неочевидные связи','Соединяй явления через неожиданные общие идеи.'],['Проверь интуицию','Сделай предположение, понаблюдай, узнай объяснение.'],['Прочитай картину','Исследуй детали, символы и контекст произведения.']];
 const fmtCount=f=>SERIES.games.filter(g=>g.fmt===f&&g.status==='open').length;
 
-function g1State(){const s=G1();if(s.done)return{label:'Пройдено',pct:100,done:true};if(s.step>0)return{label:`Шаг ${s.step+1} из 8`,pct:Math.round(s.step/7*100),cont:true};return{label:'Новая история',pct:0};}
+function gState(id){const s=GS(id);if(s.done)return{label:'Пройдено',pct:100,done:true};if(s.step>0)return{label:`Шаг ${s.step+1} из 8`,pct:Math.round(s.step/7*100),cont:true};return{label:'Новая история',pct:0};}
 
 const NAV=[['home','Главная','<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>'],['explore','Исследовать','<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'],['box','Шкатулка','<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12h18M8 8V6a4 4 0 0 1 8 0v2"/>'],['me','Мой KURIOZ','<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']];
-function nav(){const done=g1State().done;$('#nav').innerHTML=NAV.map(([id,l,ic])=>`<button class="${H.tab===id?'on':''}" onclick="go('${id}')" aria-label="${l}"><svg viewBox="0 0 24 24">${ic}</svg>${l}${id==='box'&&done&&!H.boxSeen?'<span class="dot"></span>':''}</button>`).join('');}
+function nav(){const done=gState('g01').done;$('#nav').innerHTML=NAV.map(([id,l,ic])=>`<button class="${H.tab===id?'on':''}" onclick="go('${id}')" aria-label="${l}"><svg viewBox="0 0 24 24">${ic}</svg>${l}${id==='box'&&done&&!H.boxSeen?'<span class="dot"></span>':''}</button>`).join('');}
 function go(t){H.tab=t;if(t==='box')H.boxSeen=true;saveH();track('tab',{t});render();window.scrollTo(0,0);}
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2500);}
 const head=()=>`<div class="head"><span class="logo">KURIOZ</span><span class="pill">Discovery · бесплатно</span></div>`;
-function gameCard(g){const st=g.id==='g01'?g1State():null;
+function gameCard(g){const st=g.status==='open'?gState(g.id):null;
   const tag=g.status==='open'?(st.done?'<span class="tag ok">Пройдено ✓</span>':st.cont?`<span class="tag">${st.label}</span>`:`<span class="tag">${g.min} мин</span>`):`<span class="tag soon">Выйдет ${g.when}</span>`;
   const inner=`${ART[g.art](120)}<div class="in"><b>${g.t}</b><div class="small" style="margin-bottom:8px">${g.fmt}</div>${tag}</div>`;
   return g.status==='open'?`<a class="g" href="${g.href}" onclick="track('open_game',{id:'${g.id}',from:H.tab})">${inner}</a>`:`<div class="g lock" onclick="toast('История выйдет ${g.when}')">${inner}</div>`;}
@@ -147,10 +156,11 @@ function subCard(){return `<div class="card"><b>KURIOZ по подписке</b>
   <button class="btn" style="margin-top:12px" ${H.sub?'disabled':''} onclick="H.sub=true;saveH();track('subscribe_intent',{price:PRICE,from:H.tab});if(SUB_URL)window.open(SUB_URL,'_blank');render()">${H.sub?'Вы в списке первых ✓':'Хочу подписку'}</button></div>`;}
 
 const VIEWS={
-home(){const st=g1State();const g=SERIES.games[0];
+home(){const open=SERIES.games.filter(x=>x.status==='open');const g=open.find(x=>gState(x.id).cont)||open.find(x=>!gState(x.id).done)||open[0];const st=gState(g.id);const anyDone=open.some(x=>gState(x.id).done);
   return `${head()}<h1>Не лекция,<br>а открытие.</h1><p class="muted">Короткие истории о культуре, в которых ты не слушаешь лекцию, а сам находишь ответ.</p>
-  <div class="era">${st.cont?'Продолжить':st.done?'Первая история пройдена':'Начни отсюда'}</div>
-  <a class="hero" href="${g.href}" onclick="track('open_game',{id:'g01',from:'home_hero'})">${ART.yolka(170)}<div class="in"><div class="small">${SERIES.t} · ${g.fmt}</div><h2 style="margin-top:4px">${g.t}</h2>
+  ${say('hello',anyDone?'С возвращением! У меня для тебя новая находка.':'Здравствуй! Я Мадам Сорока, собираю курьёзы. Начнём с ёлки?')}
+  <div class="era">${st.cont?'Продолжить':anyDone?'Следующая история':'Начни отсюда'}</div>
+  <a class="hero" href="${g.href}" onclick="track('open_game',{id:'${g.id}',from:'home_hero'})">${ART[g.art](170)}<div class="in"><div class="small">${SERIES.t} · ${g.fmt}</div><h2 style="margin-top:4px">${g.t}</h2>
    ${st.pct?`<div class="bar"><i style="width:${st.pct}%"></i></div>`:'<div style="height:12px"></div>'}
    <span class="btn">${st.done?'Пройти ещё раз':st.cont?'Продолжить':'Начать · '+g.min+' мин'}</span></div></a>
   <div class="era">Серия · ${SERIES.t}</div><div class="row">${SERIES.games.map(gameCard).join('')}</div>
@@ -162,25 +172,27 @@ home(){const st=g1State();const g=SERIES.games[0];
 explore(){return `${head()}<h1>Исследовать</h1><p class="muted">Темы складываются в уровни, уровни в цельное понимание.</p>
   <div class="era">Темы</div>
   <div class="topic">${ART.yolka(110)}<div class="in"><div class="small">Discovery · 3 истории</div><h2 style="margin-top:4px">${SERIES.t}</h2><div class="muted">${SERIES.d}</div></div>
-   <div class="list">${SERIES.games.map((g,i)=>{const st=g.id==='g01'?g1State():{};const n=`<span class="n ${st.done?'done':''}">${st.done?'✓':i+1}</span>`;
+   <div class="list">${SERIES.games.map((g,i)=>{const st=g.status==='open'?gState(g.id):{};const n=`<span class="n ${st.done?'done':''}">${st.done?'✓':i+1}</span>`;
      return g.status==='open'?`<a href="${g.href}" onclick="track('open_game',{id:'${g.id}',from:'explore'})">${n}<span class="t">${g.t}</span><span class="m">${g.min} мин ›</span></a>`:`<div class="it lock">${n}<span class="t">${g.t}</span><span class="m">${g.when}</span></div>`;}).join('')}</div></div>
   <div class="slot"><span class="q">?</span><div><b style="font-weight:normal;color:var(--parch)">Следующая тема</b><div class="small">Готовится. Подпишись, чтобы узнать первым.</div></div></div>
   <div class="era">Форматы</div><div class="fmt">${FORMATS.map(([t,d])=>`<div class="f"><b>${t}</b><span>${d}</span><span class="tag">${fmtCount(t)?fmtCount(t)+' '+pl(fmtCount(t),'история','истории','историй'):'скоро'}</span></div>`).join('')}</div>`;},
-box(){const done=g1State().done;
+box(){const done=gState('g01').done;const done2=gState('g02').done;
   return `${head()}<h1>Шкатулка</h1><p class="muted">Здесь хранятся твои открытия: короткие опорные знания, к которым можно вернуться.</p><div style="height:14px"></div>
   ${done?`<div class="box"><div class="small" style="color:var(--gold);letter-spacing:.12em;text-transform:uppercase">Находка · ${SERIES.t}</div><h2 style="margin:4px 0 0">Три жизни одной ёлки</h2>
    <div class="tl">${ICON.gate}<div><b>1699–1700</b>Хвойные украшения у ворот и домов</div>${ICON.room}<div><b>1817</b>Домашний рождественский обычай при дворе</div>${ICON.kids}<div><b>1935</b>Светский новогодний детский праздник</div></div></div>`
-   :`<div class="empty"><div style="font-size:34px;margin-bottom:6px">🗝️</div><h2>Пока пусто</h2><p class="muted" style="margin-bottom:14px">Пройди первую историю, и здесь появится твоя первая находка.</p><a class="btn" href="yolka.html" onclick="track('open_game',{id:'g01',from:'box_empty'})">Начать историю</a></div>`}
+   :`<div class="empty"><img src="${SR('box')}" alt="Мадам Сорока на Шкатулке" style="height:170px;margin:-6px 0 4px"><h2>Пока пусто</h2><p class="muted" style="margin-bottom:14px">Пройди первую историю, и здесь появится твоя первая находка.</p><a class="btn" href="yolka.html" onclick="track('open_game',{id:'g01',from:'box_empty'})">Начать историю</a></div>`}
+  ${done2?`<div class="box"><div class="small" style="color:var(--gold);letter-spacing:.12em;text-transform:uppercase">Находка · ${SERIES.t}</div><h2 style="margin:4px 0 0">Ёлка-хроника</h2>
+   <div class="small" style="margin-top:8px;color:var(--parch)">1930-е дирижабль · 1937 Пушкин · 1941–1945 самодельные игрушки · конец 1950-х кукуруза · 1957 спутник · 1961 космонавт</div></div>`:''}
   <div class="era">Ещё не найдено</div>
-  <div class="slot"><span class="q">?</span><div>Находка из истории «Почему на ёлке висел космонавт?»</div></div>
+  ${done2?'':'<div class="slot"><span class="q">?</span><div>Находка из истории «Почему на ёлке висел космонавт?»</div></div>'}
   <div class="slot"><span class="q">?</span><div>Итоговая схема серии «${SERIES.t}»</div></div>`;},
-me(){const s=G1();const done=s.done?1:0;const finds=s.finds||0;const min=s.done&&s.t0?Math.max(1,Math.round((s.done-s.t0)/60000)):0;
-  return `${head()}<h1>Мой KURIOZ</h1><p class="muted">Твой прогресс хранится на этом устройстве.</p><div style="height:14px"></div>
+me(){const ss=['g01','g02'].map(GS);const done=ss.filter(s=>s.done).length;const finds=ss.reduce((a,s)=>a+(s.finds||0),0);const min=ss.reduce((a,s)=>a+(s.done&&s.t0?Math.max(1,Math.round((s.done-s.t0)/60000)):0),0);
+  return `${head()}<div style="display:flex;gap:14px;align-items:center;margin-bottom:6px"><img class="avatar" src="${SR('avatar')}" alt=""><div><h1 style="margin:0">Мой KURIOZ</h1><p class="muted" style="margin:0">Прогресс хранится на этом устройстве.</p></div></div><div style="height:14px"></div>
   <div class="stats"><div class="stat"><b>${done}</b><span>${pl(done,'история','истории','историй')}</span></div><div class="stat"><b>${finds}</b><span>${pl(finds,'находка','находки','находок')}</span></div><div class="stat"><b>${min}</b><span>${pl(min,'минута','минуты','минут')}</span></div></div>
   <div class="era">Подписка</div>${subCard()}
   <div class="menu"><button onclick="share()">Рассказать другу <span>›</span></button>
    <button onclick="toast('KURIOZ — истории, в которых разбираешься сам. Это первый публичный эксперимент.')">О проекте <span>›</span></button>
-   <button onclick="if(confirmReset()){localStorage.removeItem('kurioz_g01_v2');H.boxSeen=false;saveH();track('reset');render();toast('Прогресс сброшен')}">Сбросить прогресс <span>›</span></button></div>
+   <button onclick="if(confirmReset()){Object.values(KEYS).forEach(k=>localStorage.removeItem(k));H.boxSeen=false;saveH();track('reset');render();toast('Прогресс сброшен')}">Сбросить прогресс <span>›</span></button></div>
   <p class="small" style="margin-top:16px">Прогресс не синхронизируется между устройствами. Аккаунты появятся вместе с подпиской.</p>`;}
 };
 let resetArmed=0;function confirmReset(){if(Date.now()-resetArmed<4000)return true;resetArmed=Date.now();toast('Нажми ещё раз, чтобы сбросить');return false;}
