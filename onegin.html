@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241E29">
+<title>KURIOZ · Почему Онегин скучал?</title>
+<style>
+:root{--plum:#241E29;--plum2:#2f2735;--burg:#593445;--gold:#D8BB94;--parch:#EEE0CB;--sage:#798779;--ink:#2b2430;--red:#b0707a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--plum);color:var(--parch);font:17px/1.5 Georgia,"Times New Roman",serif;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;min-height:100%;display:flex;flex-direction:column;padding:14px 18px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;font:12px/1 system-ui,sans-serif;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;height:30px}
+.finds{background:none;border:1px solid #d8bb9455;color:var(--gold);border-radius:999px;padding:6px 11px;font:12px system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;display:flex;gap:6px;align-items:center}
+.finds b{background:var(--gold);color:var(--plum);border-radius:999px;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:11px}
+.finds.bump{animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.15)}}
+.bar{display:flex;gap:4px;margin:8px 0 18px}
+.bar i{flex:1;height:3px;border-radius:2px;background:#ffffff1a;transition:background .4s}
+.bar i.on{background:var(--gold)}
+.era{font:12px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:8px}
+h1{font-weight:normal;font-size:31px;line-height:1.12;margin-bottom:12px}
+h2{font-weight:normal;font-size:22px;line-height:1.25;margin-bottom:10px}
+p{margin-bottom:12px}
+.muted{color:#eee0cba6;font-size:15px}
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid #d8bb9440;margin:2px 0 14px;background:#2c2431}
+.scene svg{display:block;width:100%;height:auto}
+.hs{cursor:pointer}
+.hs .ring{fill:none;stroke:var(--gold);stroke-width:2;opacity:0}
+.hinting .hs:not(.seen) .ring{animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.4)}}
+.hs .ring{transform-box:fill-box;transform-origin:center}
+.hs.seen .tick{opacity:1}
+.hs.seen .mark{opacity:0}
+.mark{transition:opacity .3s}
+.tick{opacity:0;transition:opacity .3s}
+.cap{position:absolute;left:8px;top:8px;font:11px system-ui,sans-serif;color:#eee0cbcc;letter-spacing:.04em;background:#241e29b3;padding:3px 8px;border-radius:999px}
+.counter{font:13px system-ui,sans-serif;color:var(--gold);margin-bottom:12px}
+.card{background:var(--parch);color:var(--ink);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:16px;box-shadow:0 6px 20px #0004}
+.card b{color:var(--burg)}
+.note{font:12px/1.4 system-ui,sans-serif;color:#7a6a5c;margin-top:8px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.opt{text-align:left;background:transparent;color:var(--parch);border:1px solid #d8bb9466;border-radius:12px;padding:13px 14px;font:16px/1.35 Georgia,serif;cursor:pointer;transition:all .2s}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:var(--gold);background:#d8bb9422}
+.opt.ok{border-color:var(--sage);background:#79877940}
+.opt.no{border-color:var(--red);background:#59344566;animation:shake .4s}
+.opt:disabled:not(.ok){opacity:.45}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pic{border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:none;cursor:pointer;transition:all .2s}
+.pic svg{display:block;width:100%;height:auto}
+.pic span{display:block;font:12px/1.25 system-ui,sans-serif;color:var(--parch);padding:6px 2px;background:#00000033}
+.pic.ok{border-color:var(--sage)} .pic.no{border-color:var(--red);animation:shake .4s} .pic:disabled:not(.ok){opacity:.4}
+.btn{background:var(--gold);color:var(--plum);border:0;border-radius:999px;padding:15px;font:600 16px system-ui,sans-serif;cursor:pointer;width:100%;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.35}
+.btn.sec{background:transparent;color:var(--gold);border:1px solid #d8bb9466}
+.foot{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:10px}
+.ghost{background:none;border:0;color:var(--gold);font:14px system-ui,sans-serif;cursor:pointer;padding:6px}
+.fb{border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px;line-height:1.45}
+.fb.good{background:#79877933;border:1px solid #79877999}
+.fb.try{background:#d8bb9414;border-left:3px solid var(--gold)}
+.fb b{font-family:system-ui,sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px;color:var(--gold)}
+.fb.good b{color:#b9c7b9}
+/* сопоставление */
+.eras{display:flex;gap:8px;margin-bottom:12px}
+.chip{flex:1;border:1px solid #d8bb9466;background:none;color:var(--gold);border-radius:999px;padding:10px 4px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.chip.act{background:var(--gold);color:var(--plum)}
+.chip.used{opacity:.45}
+.mcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--parch);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:12px;margin-bottom:10px;font:16px/1.3 Georgia,serif;cursor:pointer}
+.mcard svg{flex:0 0 44px}
+.mcard .tag{margin-left:auto;font:600 12px system-ui,sans-serif;color:var(--burg);background:#59344522;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.mcard.no{border-color:var(--red);animation:shake .4s}
+.mcard.ok{border-color:var(--sage)}
+/* шкатулка */
+.box{background:linear-gradient(160deg,#593445,#3a2431);border:1px solid var(--gold);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 10px 30px #0006;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.tl{display:grid;grid-template-columns:48px 1fr;gap:10px 12px;align-items:center;margin-top:10px}
+.tl b{color:var(--gold);font:600 14px system-ui,sans-serif;display:block}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.vs div{border-radius:12px;padding:12px;font-size:15px}
+.vs small{display:block;font:11px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;opacity:.75}
+.emo{display:flex;gap:8px;justify-content:center;margin:6px 0 4px}
+.emo button{font-size:26px;background:#ffffff0d;border:1px solid #d8bb9433;border-radius:12px;width:62px;height:52px;cursor:pointer}
+.emo button.sel{background:var(--gold)}
+/* шторка и тост */
+.overlay{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:5;animation:fade .2s}
+.sheet{background:var(--parch);color:var(--ink);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto;animation:up .3s cubic-bezier(.2,.9,.3,1)}
+.sheet:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#0002;margin:0 auto 12px}
+.sheet h3{font-weight:normal;font-size:21px;color:var(--burg);margin-bottom:8px}
+.sheet .kind{font:11px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:4px}
+.sheet .btn{margin-top:12px}
+@keyframes up{from{transform:translateY(100%)}} @keyframes fade{from{opacity:0}}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--gold);color:var(--plum);border-radius:999px;padding:9px 16px;font:600 14px system-ui,sans-serif;z-index:9;box-shadow:0 6px 20px #0006;animation:toast 2.4s forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-14px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.sr{display:flex;gap:10px;align-items:flex-end;margin:2px 0 14px}
+.sr img{flex:0 0 auto;width:60px;height:auto;filter:drop-shadow(0 4px 8px #0007)}
+.sr .bub{position:relative;background:var(--parch);color:var(--ink);border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:15px;line-height:1.4;box-shadow:0 4px 14px #0004;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.sr .bub b{display:block;font:600 11px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--burg);margin-bottom:2px}
+.cover-s{position:absolute;right:4px;bottom:0;height:92%;filter:drop-shadow(0 6px 14px #000a);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.hero-s{display:flex;justify-content:center;margin:-4px 0 6px}.hero-s img{height:200px;filter:drop-shadow(0 8px 18px #000a);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.fb.withs{display:flex;gap:10px;align-items:flex-end}.fb.withs img{flex:0 0 auto;width:50px;height:auto;margin:-6px 0 -4px -4px}
+.toys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.toyc{display:flex;flex-direction:column;align-items:center;gap:4px;background:#ffffff08;border:1.5px solid #d8bb9433;border-radius:12px;padding:8px 4px;color:var(--parch);font:12px/1.2 system-ui,sans-serif;cursor:pointer}
+.toyc.act{border-color:var(--gold);background:#d8bb9426;box-shadow:0 0 0 3px #d8bb9433}
+.toyc.used{opacity:.4}
+.toyc.txt{font:600 14px Georgia,serif;padding:12px 6px}
+.mcard.ev{padding:10px 12px;min-height:58px}.mcard.ev small{display:block;font:600 12px system-ui,sans-serif;color:var(--burg);margin-bottom:2px}
+.tagi{margin-left:auto;flex:0 0 44px;height:44px;border-radius:12px;border:1.5px dashed #59344555}
+.tagi:has(svg){border:0}
+.tagi.txt{flex:0 0 auto;width:auto;height:auto;min-width:44px;padding:4px 8px;border-radius:999px;font:600 12px system-ui,sans-serif;color:var(--burg)}
+.tagi.txt.on{background:#59344522;border:0}
+.cover-s{height:66%;right:2px}
+.fade{animation:f .35s ease;display:flex;flex-direction:column;flex:1}
+@keyframes f{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    window.YM_ID=115105841;
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115105841', 'ym');
+
+    ym(115105841, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115105841" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+/* KURIOZ · Школьная программа заново · Почему Онегин скучал? · прототип
+   Иллюстрации — рабочие векторные эскизы. Для релиза заменить архивными изображениями/финальными иллюстрациями.
+   Фактические тексты — черновики, сверить с источниками. */
+const KEY='kurioz_onegin';
+/* Настройки запуска: цена в подписке и ссылка, куда вести желающих (Telegram-канал/бот) */
+window.PRICE=199; window.SUB_URL='https://t.me/kurioz_ru';
+const fresh=()=>({step:0,guess:null,seen:{},finds:0,t0:null,errors:0,pair:{},rate:null});
+let S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+function track(name,data){try{const log=JSON.parse(localStorage.getItem(KEY+'_log')||'[]');log.push({t:Date.now(),name,...data});localStorage.setItem(KEY+'_log',JSON.stringify(log.slice(-300)));}catch(e){}
+  console.log('[KURIOZ]',name,data||'');if(window.ym&&window.YM_ID)ym(window.YM_ID,'reachGoal',name,data);}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const app=$('#app');
+const SR=p=>'img/soroka/'+p+'.webp';
+['hello','think','hint','find','support','wow','box'].forEach(p=>{const i=new Image();i.src=SR(p);});
+function say(p,t,name=true){return `<div class="sr"><img src="${SR(p)}" alt="Мадам Сорока"><div class="bub">${name?'<b>Мадам Сорока</b>':''}${t}</div></div>`;}
+
+/* ---------- ИЛЛЮСТРАЦИИ (SVG) ---------- */
+const C={plum:'#241E29',burg:'#593445',gold:'#D8BB94',parch:'#EEE0CB',sage:'#798779',fir:'#3f5a48',fir2:'#557560',snow:'#f4ece0'};
+function fir(x,y,h,{dark=C.fir,light=C.fir2,deco=false,star=null,candles=false}={}){
+  const w=h*.62;let s=`<rect x="${x-h*.04}" y="${y-h*.08}" width="${h*.08}" height="${h*.1}" fill="#5b4033"/>`;
+  [[0,1],[.28,.8],[.52,.58]].forEach(([o,k],i)=>{const top=y-h*(.38+o*0.95),bw=w*k;s+=`<path d="M${x} ${top-h*.12} L${x+bw/2} ${y-h*.06-o*h*.95+h*.02} L${x-bw/2} ${y-h*.06-o*h*.95+h*.02}Z" fill="${i%2?light:dark}"/>`;});
+  if(deco){[[-.18,-.25,C.gold],[.14,-.33,'#b0707a'],[-.06,-.5,'#c9a85f'],[.1,-.62,C.gold],[-.12,-.72,'#b0707a'],[.2,-.15,'#c9a85f']].forEach(([dx,dy,c])=>s+=`<circle cx="${x+dx*h}" cy="${y+dy*h}" r="${h*.03}" fill="${c}"/>`);}
+  if(candles){[[-.2,-.22],[.18,-.3],[-.1,-.48],[.12,-.58],[0,-.75]].forEach(([dx,dy])=>s+=`<rect x="${x+dx*h-1.5}" y="${y+dy*h-7}" width="3" height="7" fill="#f6efe2"/><ellipse cx="${x+dx*h}" cy="${y+dy*h-10}" rx="2.2" ry="3.6" fill="#ffd27a"/>`);}
+  if(star==='gold')s+=`<path d="${starPath(x,y-h*1.02,h*.07)}" fill="${C.gold}"/>`;
+  if(star==='red')s+=`<path d="${starPath(x,y-h*1.02,h*.08)}" fill="#c0392b"/>`;
+  return s;}
+function starPath(cx,cy,r){let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,rr=i%2?r*.45:r;p+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1);}return p+'Z';}
+const snowDots=(n,w,h,seed=3)=>{let s='',r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;for(let i=0;i<n;i++)s+=`<circle cx="${(rnd()*w).toFixed(0)}" cy="${(rnd()*h).toFixed(0)}" r="${(rnd()*1.6+.6).toFixed(1)}" fill="#fff" opacity=".7"/>`;return s;};
+const hs=(id,cx,cy,r,inner)=>{const mx=cx+r*.7,my=cy-r*.7;return `<g class="hs" data-id="${id}" role="button" aria-label="${id}">${inner}<circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent"/><g class="mark"><circle cx="${mx}" cy="${my}" r="9" fill="${C.gold}" stroke="${C.plum}" stroke-width="1.5"/><path d="M${mx-4} ${my} h8 M${mx} ${my-4} v8" stroke="${C.plum}" stroke-width="2"/></g><g class="tick"><circle cx="${mx}" cy="${my}" r="9" fill="${C.sage}"/><path d="M${mx-3.5} ${my} l2.5 2.5 l4.5-5" stroke="#fff" stroke-width="1.8" fill="none"/></g></g>`;};
+
+const GAME='onegin', SCENE='study';
+const ICN=(inner,bg='#2b2430')=>`<svg viewBox="0 0 44 44" width="44" height="44"><rect width="44" height="44" rx="10" fill="${bg}"/>${inner}</svg>`;
+const MINI={
+ watch:`<circle cx="22" cy="24" r="11" fill="#D8BB94"/><circle cx="22" cy="24" r="8" fill="#f4ece0"/><path d="M22 24 v-5 M22 24 h4" stroke="#2b2430" stroke-width="1.5"/><circle cx="22" cy="11" r="2.5" fill="none" stroke="#D8BB94" stroke-width="1.5"/>`,
+ byron:`<rect x="11" y="8" width="22" height="28" fill="#2b2430" stroke="#D8BB94" stroke-width="2"/><ellipse cx="22" cy="20" rx="5" ry="6" fill="#e9d6bf"/><path d="M16 17 q6 -9 12 0 q-2 -3 -6 -3 q-4 0 -6 3z" fill="#3a2a22"/><path d="M14 34 q8 -10 16 0z" fill="#f4ece0"/>`,
+ napoleon:`<rect x="18" y="26" width="8" height="12" fill="#6b5a4c"/><rect x="15" y="36" width="14" height="3" fill="#5b4a3c"/><path d="M18 26 l1 -9 h6 l1 9z" fill="#3a3633"/><circle cx="22" cy="14" r="3.5" fill="#4a4541"/><path d="M15 12 q7 -6 14 0 q-7 2 -14 0z" fill="#2b2827"/>`,
+ mirror:`<ellipse cx="22" cy="18" rx="9" ry="11" fill="#b9c3cf" stroke="#D8BB94" stroke-width="2"/><path d="M18 12 q2 -2 5 -1" stroke="#fff" stroke-width="1.5" fill="none"/><rect x="10" y="32" width="24" height="4" fill="#7a5643"/><rect x="13" y="27" width="4" height="5" rx="1" fill="#b0707a"/><rect x="26" y="28" width="5" height="4" fill="#D8BB94"/>`
+};
+const ART={
+cover:()=>`<svg viewBox="0 0 360 260"><defs><radialGradient id="go" cx=".35" cy=".5" r=".8"><stop offset="0" stop-color="#4a3040"/><stop offset="1" stop-color="#1f1a24"/></radialGradient></defs>
+ <rect width="360" height="260" fill="url(#go)"/>
+ <path d="M40 260 v-60 q0 -30 30 -40 q-14 -10 -14 -30 q0 -26 26 -26 q26 0 26 26 q0 20 -14 30 q30 10 30 40 v60z" fill="#16121a"/>
+ <path d="M62 122 q20 -22 40 0 q-4 -16 -20 -18 q-16 2 -20 18z" fill="#2a2025"/><path d="M66 158 l16 18 l16 -18" stroke="#f4ece0" stroke-width="3" fill="none" opacity=".55"/>
+ <g transform="translate(18 30)" opacity=".9"><text font-family="Georgia" font-size="13" fill="#D8BB94" font-style="italic"><tspan x="0" y="0">«Короче: русская хандра</tspan><tspan x="0" y="20">Им овладела понемногу…»</tspan></text></g>
+ <text x="18" y="84" font-family="Georgia" font-size="9" letter-spacing="3" fill="#D8BB94">ПУШКИН · 1823–1830</text></svg>`,
+study:()=>`<svg viewBox="0 0 360 240"><rect width="360" height="240" fill="#4a2f3b"/><rect y="170" width="360" height="70" fill="#5b4033"/>
+ <rect x="20" y="20" width="96" height="150" fill="#3a2430"/>${[40,72,104,136].map(y=>`<rect x="24" y="${y}" width="88" height="4" fill="#2b1c25"/>`+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${28+i*10}" y="${y-26}" width="8" height="26" fill="${['#593445','#798779','#D8BB94','#6b4a3a'][i%4]}" opacity=".85"/>`).join('')).join('')}
+ <rect x="130" y="150" width="200" height="12" fill="#6b4a3a"/><rect x="138" y="162" width="8" height="40" fill="#4c3329"/><rect x="314" y="162" width="8" height="40" fill="#4c3329"/>
+ ${hs('byron',176,74,30,`<rect x="150" y="36" width="52" height="70" fill="#2b2430" stroke="#D8BB94" stroke-width="4"/><ellipse cx="176" cy="66" rx="11" ry="13" fill="#e9d6bf"/><path d="M163 60 q13 -20 26 0 q-4 -6 -13 -6 q-9 0 -13 6z" fill="#3a2a22"/><path d="M158 104 q18 -24 36 0z" fill="#f4ece0"/><path d="M168 86 l8 8 l8 -8" stroke="#2b2430" stroke-width="2" fill="none"/>`)}
+ ${hs('napoleon',250,118,24,`<rect x="243" y="118" width="14" height="32" fill="#6b5a4c"/><path d="M243 118 l2 -18 h10 l2 18z" fill="#3a3633"/><circle cx="250" cy="94" r="6" fill="#4a4541"/><path d="M238 91 q12 -10 24 0 q-12 3 -24 0z" fill="#2b2827"/>`)}
+ ${hs('watch',160,140,16,`<circle cx="160" cy="142" r="9" fill="#D8BB94"/><circle cx="160" cy="142" r="6.5" fill="#f4ece0"/><path d="M160 142 v-4 M160 142 h3" stroke="#2b2430" stroke-width="1.3"/><path d="M160 133 q8 -6 18 4" stroke="#D8BB94" fill="none"/>`)}
+ ${hs('mirror',300,110,28,`<ellipse cx="300" cy="102" rx="20" ry="26" fill="#b9c3cf" stroke="#D8BB94" stroke-width="4"/><path d="M290 88 q6 -6 14 -3" stroke="#fff" stroke-width="2" fill="none"/><rect x="284" y="140" width="8" height="10" rx="2" fill="#b0707a"/><rect x="296" y="142" width="7" height="8" fill="#D8BB94"/><rect x="307" y="138" width="5" height="12" rx="2" fill="#798779"/>`)}
+ ${hs('candle',210,132,16,`<rect x="206" y="128" width="8" height="22" fill="#f4ece0"/><ellipse cx="210" cy="122" rx="4" ry="7" fill="#ffd27a"/><rect x="200" y="148" width="20" height="3" fill="#D8BB94"/>`)}
+ ${hs('cat',70,196,26,`<ellipse cx="70" cy="204" rx="24" ry="12" fill="#2b2430"/><circle cx="52" cy="196" r="9" fill="#2b2430"/><path d="M45 190 l2 -8 l5 6 M54 188 l4 -7 l2 8" fill="#2b2430"/><path d="M92 204 q14 -4 10 -18" stroke="#2b2430" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="49" cy="195" r="1.5" fill="#D8BB94"/>`)}
+ </svg>`
+};
+const GUESSES=['Он просто был ленив','Ему всё досталось легко, и ничего не захотелось','Его мучила несчастная любовь','Так было модно'];
+const OBJ={
+ watch:{t:'Брегет',k:'Значимая деталь · часы',x:'Модные часы с боем. Весь день Онегина расписан ими: бульвар, обед, театр, бал. «Пока недремлющий брегет / Не прозвонит ему обед». Развлечения по часам, и так каждый день.',key:1},
+ byron:{t:'Портрет Байрона',k:'Значимая деталь · из 7-й главы',x:'Татьяна находит его в кабинете Онегина. Байрон — кумир эпохи и образец гордого разочарованного героя. Скучать «по-байроновски» было модно.',key:1},
+ napoleon:{t:'Статуэтка Наполеона',k:'Значимая деталь · из 7-й главы',x:'«Столбик с куклою чугунной». Наполеон — символ человека, который сам сделал свою судьбу. Онегин о такой роли мечтает, но своего дела у него нет.',key:1},
+ mirror:{t:'Туалетный столик',k:'Значимая деталь · из 1-й главы',x:'Гребёнки, пилочки, духи. «Он три часа по крайней мере / Пред зеркалами проводил». Безупречный вид — ещё один ритуал без цели.',key:1},
+ candle:{t:'Свеча',k:'Деталь сцены',x:'Обычная свеча. Читать Онегин пытался, но, по словам Пушкина, «читал, читал, а всё без толку».'},
+ cat:{t:'Кот',k:'Деталь сцены',x:'Этот кот здесь просто для уюта. В романе его нет, и к хандре он отношения не имеет.'}
+};
+const STEPS=7;
+/* ---------- КАРКАС ---------- */
+let hintTimer;
+function frame(inner,{era='',bar=true,finds=true}={}){
+  clearTimeout(hintTimer);
+  app.innerHTML=`<div class="top"><a href="./" onclick="track('exit_home',{step:S.step})" style="color:inherit;text-decoration:none" aria-label="На главную">← KURIOZ</a>${finds&&S.step>0?`<button class="finds" onclick="openFinds()" aria-label="Находки">Находки <b>${S.finds}</b></button>`:''}</div>
+  ${bar?`<div class="bar">${Array.from({length:STEPS-1},(_,i)=>`<i class="${i<S.step?'on':''}"></i>`).join('')}</div>`:''}
+  <div class="fade">${era?`<div class="era">${era}</div>`:''}${inner}</div>`;
+  window.scrollTo(0,0);
+}
+function go(n){S.step=n;save();track('screen',{n});render();}
+function sheet(o,onClose){const d=document.createElement('div');d.className='overlay';
+  d.innerHTML=`<div class="sheet" role="dialog"><div class="kind">${o.k||''}</div><h3>${o.t}</h3><div>${o.x}</div><button class="btn">Понятно</button></div>`;
+  const close=()=>{d.remove();onClose&&onClose();};d.onclick=e=>{if(e.target===d||e.target.classList.contains('btn'))close();};document.body.appendChild(d);}
+function toast(t){$$('.toast').forEach(x=>x.remove());const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2500);}
+function addFind(label){S.finds++;save();toast('＋ '+label);buzz(20);const f=$('.finds');if(f){f.querySelector('b').textContent=S.finds;f.classList.remove('bump');void f.offsetWidth;f.classList.add('bump');}}
+function feedback(el,good,title,text){el.innerHTML=`<div class="fb ${good?'good':'try'} withs"><img src="${SR(good?'find':'support')}" alt=""><div><b>${title}</b>${text}</div></div>`;}
+/* сцена с активными зонами: нужно найти keysNeeded значимых деталей */
+function bindScene(scene,keysNeeded,onEnough){
+  const seen=S.seen[scene]||(S.seen[scene]=[]);
+  const upd=()=>{$$('.hs').forEach(g=>g.classList.toggle('seen',seen.includes(g.dataset.id)));const k=seen.filter(id=>OBJ[id].key).length;
+    $('#cnt').textContent=k>=keysNeeded?'Достаточно, чтобы ответить':`Значимых деталей найдено: ${k} из ${keysNeeded}`;if(k>=keysNeeded)onEnough();};
+  $$('.hs').forEach(g=>g.onclick=()=>{const id=g.dataset.id;const first=!seen.includes(id);if(first){seen.push(id);save();}track('open_object',{scene,id,key:!!OBJ[id].key});
+    $('.scene').classList.remove('hinting');sheet(OBJ[id],()=>{upd();if(first&&OBJ[id].key)addFind(OBJ[id].t);});});
+  hintTimer=setTimeout(()=>$('.scene')&&$('.scene').classList.add('hinting'),5000);upd();}
+function choice(sel,opts,correct,hints,okText,onOk){
+  const el=$(sel);el.innerHTML=`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div id="fb"></div>`;
+  let tries=0;
+  $$(sel+' .opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===correct;track('answer',{step:S.step,i,ok,tries});
+    if(ok){b.classList.add('ok');buzz([15,40,15]);$$(sel+' .opt').forEach(x=>x.disabled=true);feedback($('#fb'),true,'Верно',okText);onOk();}
+    else{S.errors++;tries++;b.classList.add('no');b.disabled=true;buzz(60);feedback($('#fb'),false,'Попробуй ещё раз',hints[Math.min(tries-1,hints.length-1)]);}});}
+const nextBtn=(n,label='Дальше')=>`<div class="foot"><button class="btn" id="next" hidden onclick="go(${n})">${label}</button></div>`;
+const showNext=()=>{const b=$('#next');b.hidden=false;setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'end'}),150);};
+
+/* универсальное сопоставление: left[i] ↔ right[i]; order — порядок карточек справа */
+function matchUI({title,tip,left,short,right,order,hints,era='Сопоставь',next}){
+  frame(`<h2>${title}</h2>${say('think',tip,false)}
+  <div class="toys">${left.map((l,i)=>`<button class="toyc txt" data-t="${i}">${l}</button>`).join('')}</div>
+  <div id="cards">${order.map(k=>`<button class="mcard ev" data-c="${k}"><span>${right[k]}</span><span class="tagi txt" id="tag${k}"></span></button>`).join('')}</div>
+  <div id="fb"></div><div class="foot"><button class="btn" id="chk" disabled>Проверить</button></div>`,{era});
+  let act=0;const pair={};const N=left.length;
+  const freeT=()=>[...Array(N).keys()].find(e=>!Object.values(pair).includes(e));
+  const upd=()=>{$$('.toyc').forEach(c=>{const t=+c.dataset.t;c.classList.toggle('act',act===t);c.classList.toggle('used',Object.values(pair).includes(t)&&act!==t);});
+    for(let k=0;k<N;k++){const el=$('#tag'+k);el.textContent=pair[k]!=null?short[pair[k]]:'';el.classList.toggle('on',pair[k]!=null);}
+    $('#chk').disabled=Object.keys(pair).length<N;};
+  $$('.toyc').forEach(c=>c.onclick=()=>{act=+c.dataset.t;buzz(8);upd();});
+  $$('.mcard').forEach(m=>m.onclick=()=>{const k=+m.dataset.c;m.classList.remove('no');
+    if(act==null){feedback($('#fb'),false,'Подсказка','Сначала выбери вариант сверху.');return;}
+    Object.keys(pair).forEach(x=>{if(pair[x]===act)delete pair[x];});pair[k]=act;buzz(10);act=freeT()??null;$('#fb').innerHTML='';upd();});
+  $('#chk').onclick=()=>{const bad=[...Array(N).keys()].filter(k=>pair[k]!==k);track('final_check',{ok:!bad.length,bad});
+    if(!bad.length){$$('.mcard').forEach(m=>m.classList.add('ok'));buzz([15,40,15,40,30]);setTimeout(next,700);return;}
+    S.errors++;buzz(60);const h=hints[bad[0]];
+    bad.forEach(k=>{$(`.mcard[data-c="${k}"]`).classList.add('no');delete pair[k];});act=freeT()??null;upd();
+    feedback($('#fb'),false,`Совпало ${N-bad.length} из ${N}`,h);};
+  upd();}
+function finale({img='wow',title='Вот в чём курьёз!',text,mine,answer,good,bad,rightIdx,quote,next}){
+  if(!S.done){S.done=Date.now();save();track('complete',{game:GAME,sec:Math.round((S.done-(S.t0||S.done))/1000),errors:S.errors});}
+  frame(`<div class="hero-s"><img src="${SR(img)}" alt="Мадам Сорока"></div><h1>${title}</h1><p>${text}</p>
+  <div class="vs"><div style="background:#ffffff0d;border:1px solid #d8bb9433"><small>Твоя версия</small>${S.guess!=null?mine[S.guess]:'—'}</div>
+  <div style="background:var(--parch);color:var(--ink)"><small>Ответ</small>${answer}</div></div>
+  <p class="muted">${S.guess===rightIdx?good:bad}</p><p><i>${quote}</i></p>
+  <div class="foot"><button class="btn" onclick="go(${next})">Открыть Шкатулку</button></div>`,{era:'Разгадка'});}
+function boxScreen({title,rows,sorokaText,teaser,teaserHref,teaserLabel}){
+  const min=Math.max(1,Math.round(((S.done||Date.now())-(S.t0||Date.now()))/60000));
+  frame(`<div class="box"><div class="era" style="color:var(--gold)">В Шкатулку добавлено</div><h2 style="margin:0">${title}</h2>
+  <div class="tl">${rows.map(([ic,b,t])=>`${ic}<div><b>${b}</b>${t}</div>`).join('')}</div></div>
+  ${say('box',sorokaText,false)}
+  <p class="muted" style="text-align:center">Как тебе история?</p>
+  <div class="emo">${['😐','🙂','🤩'].map((e,i)=>`<button class="${S.rate===i?'sel':''}" onclick="S.rate=${i};save();track('rate',{game:GAME,v:${i}});render()" aria-label="оценка ${i+1}">${e}</button>`).join('')}</div>
+  <p class="muted" style="text-align:center;font-size:13px">${S.rate!=null?'Спасибо!':'&nbsp;'}</p>
+  <h2 style="margin-top:8px">${teaser}</h2>
+  ${teaserHref?`<a class="btn" href="${teaserHref}" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px" onclick="track('next_game_click',{game:GAME})">${teaserLabel}</a>`:'<p class="muted">Следующая история готовится.</p>'}
+  <div class="card" style="margin-top:6px"><b>KURIOZ по подписке</b><br>Новая история каждую неделю, тематические уровни и вся Шкатулка находок. <b>${window.PRICE||199} ₽ в месяц.</b>
+  <div class="note">Подписка ещё не запущена, сейчас ничего не списывается. Первые подписчики Telegram-канала KURIOZ получат месяц бесплатно.</div>
+  <button class="btn" id="sub" style="margin-top:10px" onclick="track('subscribe_intent',{game:GAME,price:window.PRICE||199});this.textContent='Вы в списке первых';this.disabled=true;if(window.SUB_URL)window.open(window.SUB_URL,'_blank')">Хочу подписку</button></div>
+  <div class="foot"><button class="btn sec" onclick="share(${min})">Поделиться с другом</button>
+  <a class="btn sec" href="./" style="text-align:center;text-decoration:none">На главную</a>
+  <button class="ghost" onclick="localStorage.removeItem(KEY);S=fresh();track('restart');render()">Пройти заново</button></div>`,{era:'Шкатулка',finds:false});}
+async function share(min){const text=`${document.title.replace('KURIOZ · ','')} Проверь себя за ${min} мин в KURIOZ:`;
+  track('share_click',{game:GAME});try{if(navigator.share){await navigator.share({title:'KURIOZ',text,url:location.href});return;}await navigator.clipboard.writeText(text+' '+location.href);toast('Ссылка скопирована');}catch(e){}}
+function openFinds(){const seen=(S.seen[SCENE]||[]).filter(id=>OBJ[id].key);
+  sheet({k:'Собрано в этой игре',t:'Твои находки',x:seen.length?seen.map(id=>`<p><b>${OBJ[id].t}.</b> ${OBJ[id].k}</p>`).join(''):'<p>Пока пусто. Находки сохранятся здесь сами.</p>'});}
+function guessScreen(q,G,btn,n){frame(`<h2>${q}</h2>${say('think','Как думаешь? Это не тест: выбери версию, а в конце мы её проверим.')}
+  <div class="opts">${G.map((g,i)=>`<button class="opt ${S.guess===i?'sel':''}" data-i="${i}">${g}</button>`).join('')}</div>
+  <div id="conf"></div><div class="foot"><button class="btn" id="go2" ${S.guess===null?'disabled':''} onclick="go(${n})">${btn}</button></div>`,{era:'Твоя версия'});
+  const conf=()=>{if(S.guess!==null)$('#conf').innerHTML=say('find',`Записала: «${G[S.guess]}». Проверим!`,false);};
+  $$('.opt').forEach(b=>b.onclick=()=>{S.guess=+b.dataset.i;save();track('guess',{i:S.guess});$$('.opt').forEach(x=>x.classList.toggle('sel',x===b));$('#go2').disabled=false;conf();});conf();}
+
+const screens=[
+()=>{frame(`<div class="scene">${ART.cover()}<img class="cover-s" src="${SR('hint')}" alt="Мадам Сорока"></div>
+  <h1>Почему Онегин скучал?</h1><p>Молод, богат, свободен, весь Петербург у его ног. А ему скучно. Все проходили это в школе, но почему же он всё-таки скучал?</p>
+  ${say('avatar','Давай заглянем к Онегину в кабинет. Вещи иногда честнее хозяина.')}
+  <p class="muted">Около 5 минут · школьная программа заново</p>
+  <div class="foot"><button class="btn" onclick="S.t0=S.t0||Date.now();track('start',{game:GAME});go(1)">Войти в кабинет</button></div>`,{bar:false,finds:false});},
+()=>guessScreen('Почему Онегин скучал?',GUESSES,'Осмотреть кабинет',2),
+()=>{frame(`${say('hint','Это кабинет Онегина. Нажимай на «+» и найди хотя бы три вещи, которые многое о нём говорят.',false)}
+  <div class="scene">${ART.study()}</div><div class="counter" id="cnt"></div>${nextBtn(3)}`,{era:'Кабинет'});
+  let shown=false;bindScene(SCENE,3,()=>{if(!shown){shown=true;showNext();}});},
+()=>{frame(`<h2>Что общего у брегета, зеркала, Байрона и Наполеона?</h2>
+  <div style="display:flex;gap:10px;justify-content:center;margin:6px 0 14px">${['watch','mirror','byron','napoleon'].map(k=>ICN(MINI[k]).replace('width="44" height="44"','width="62" height="62"')).join('')}</div>
+  <div id="ch"></div>${nextBtn(4)}`,{era:'Главная улика'});
+  choice('#ch',['Это подарки Татьяны','Всё это ритуалы и чужие образцы, а своего дела нет','Это вещи для учёбы и службы'],1,
+    ['Татьяна видит кабинет уже без хозяина. Чьи это вещи и как Онегин ими живёт?','Брегет задаёт расписание балов, зеркало — ритуал, Байрон и Наполеон — образцы. А что делает сам Онегин?'],
+    'Онегин живёт по расписанию развлечений и по чужим образцам. Всё доступно, и ничего не нужно.',showNext);},
+()=>matchUI({title:'Подбери слово к смыслу',tip:'Выбери слово сверху, потом нажми на объяснение, которое ему подходит.',era:'Словарь хандры',
+  left:['Хандра','Сплин','Байронический герой','Лишний человек'],short:['Хандра','Сплин','Байрон.','Лишний'],
+  right:['Русская тоска от пресыщения, слово самого Пушкина','Английская мода на меланхолию','Гордый разочарованный одиночка, образец для подражания','Позднейший термин критики: умный, но не нашёл себе дела'],
+  order:[2,0,3,1],hints:['«Короче: русская хандра…» — так Пушкин называет недуг Онегина.','«Подобный английскому сплину». Откуда пришла эта мода?','Чей портрет висит у Онегина в кабинете?','Этот термин закрепился позже, в середине XIX века.'],next:()=>go(5)}),
+()=>finale({text:'Онегин скучал не от лени. Ему с юности всё было доступно, день шёл по расписанию балов, а жить он учился по чужим образцам. Своего дела не нашлось, и пришла «русская хандра».',
+  mine:GUESSES,answer:'Пресыщение и жизнь по чужим образцам',rightIdx:1,good:'Ты сразу попал(а) в точку. Отличное чтение!',bad:'В твоей версии есть доля правды, но главная причина глубже: пресыщение и отсутствие своего дела.',
+  quote:'«Недуг, которого причину давно бы отыскать пора…» Ну вот, отыскали.',next:6}),
+()=>boxScreen({title:'Анатомия хандры',rows:[[ICN(MINI.watch),'Брегет','Жизнь по расписанию развлечений'],[ICN(MINI.mirror),'Зеркало','Ритуалы без цели'],[ICN(MINI.byron),'Байрон','Мода на разочарование'],[ICN(MINI.napoleon),'Наполеон','Мечта о великой роли без своего дела']],
+  sorokaText:'Это я положу в Шкатулку. Теперь ты сможешь объяснить Онегина лучше, чем на уроке!',
+  teaser:'А что скрывает «Девятый вал» Айвазовского?',teaserHref:'val.html',teaserLabel:'Следующая история · 5 мин'})
+];
+function render(){screens[Math.min(S.step,screens.length-1)]();}
+track('open',{game:GAME,resume:S.step});render();
+</script>
+</body>
+</html>
