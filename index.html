@@ -83,6 +83,8 @@ h2{font-weight:normal;font-size:22px;line-height:1.25;margin-bottom:6px}
 @keyframes toast{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+<link rel="stylesheet" href="intro.css">
+<script>try{if(!sessionStorage.getItem('kurioz_intro'))document.documentElement.classList.add('intro-on')}catch(e){}</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     window.YM_ID=115105841;
@@ -99,6 +101,7 @@ h2{font-weight:normal;font-size:22px;line-height:1.25;margin-bottom:6px}
 <!-- /Yandex.Metrika counter -->
 </head>
 <body>
+<button type="button" id="intro" aria-label="KURIOZ. Открой шкатулку, чтобы войти в игру"></button>
 <div class="app" id="app"></div>
 <nav class="nav" id="nav"></nav>
 <script>
@@ -216,5 +219,6 @@ if(!VIEWS[H.tab])H.tab='home';
 track('home_open',{tab:H.tab});render();
 window.addEventListener('pageshow',e=>{if(e.persisted)render();});
 </script>
+<script src="intro.js"></script>
 </body>
 </html>
